@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default" />
 <meta name="apple-mobile-web-app-title" content="KettlebellPink" />
 <meta name="application-name" content="KettlebellPink" />
-<meta name="description" content="32:00 Full-Body Pink Kettlebell Workout & Guided Timer" />
+<meta name="description" content="Level-based Pink Kettlebell Workout (15, 25 or 35 minutes) &amp; Guided Timer" />
 <meta name="format-detection" content="telephone=no" />
 <meta name="theme-color" content="#FFE4F0" />
 <meta name="color-scheme" content="light" />
@@ -186,6 +186,36 @@ body::before{display:none}
 #leadIn{position:fixed;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,228,240,.96),rgba(255,214,232,.9));opacity:0;pointer-events:none;transition:opacity .3s}
 #leadIn.on{opacity:1}#leadIn b{font-size:110px;line-height:1;color:var(--ac);animation:lead 1s ease-out infinite}#leadIn span{font-weight:800;color:var(--ink);letter-spacing:.04em}
 @keyframes lead{0%{transform:scale(.6);opacity:0}30%{transform:scale(1.08);opacity:1}100%{transform:scale(1);opacity:.9}}
+.stance-pill{flex:1 1 100%;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border-radius:14px;background:#FFF0F7;border:1.5px solid #BE185D;color:#BE185D;font-size:12.5px;font-weight:800;letter-spacing:.03em;text-align:center}
+.badges{flex-wrap:wrap}
+.tabs{display:flex;gap:6px;padding:0 16px 8px}
+.tab{flex:1;padding:9px 6px;border-radius:14px;font-size:12px;font-weight:800;background:#fff;color:var(--mute);border:1.5px solid #F7DCEA}
+.tab.on{background:#FFF0F7;color:#BE185D;border-color:#EC4899}
+.sb{overflow-y:auto;flex:1;padding:2px 16px 12px;-webkit-overflow-scrolling:touch;text-align:left}
+.grp{margin-bottom:14px}
+.grp>label{display:block;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.grp small{display:block;margin-top:5px;font-size:10.5px;font-weight:600;color:var(--mute)}
+.seg{display:flex;gap:6px}
+.seg button,.chips button{padding:10px 4px;border-radius:14px;background:#fff;border:1.5px solid #F7DCEA;font-size:12px;font-weight:800;color:#6B5070;transition:transform .15s}
+.seg button{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{min-width:58px;padding:9px 10px}
+.seg button.on,.chips button.on{background:linear-gradient(135deg,#F472B6,#EC4899);color:#fff;border-color:transparent;box-shadow:0 8px 14px -8px #EC4899}
+.seg button:disabled,.chips button:disabled{opacity:.5}
+.seg button:active:not(:disabled),.chips button:active:not(:disabled){transform:scale(.95)}
+.lockbar{margin-bottom:12px;padding:9px 12px;border-radius:14px;background:#FFF7E6;border:1px solid #FDE2A8;font-size:11.5px;font-weight:700;color:#92590C}
+.lockbar button{font-weight:800;color:#BE185D;text-decoration:underline;font-size:11.5px}
+.hcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:2px 0 12px}
+.hcards div{padding:12px 4px;border-radius:18px;background:#fff;font-size:17px;font-weight:800;color:#EC4899;text-align:center}
+.hcards small{display:block;font-size:10px;color:var(--mute);margin-top:2px;font-weight:700}
+.hlist{display:flex;flex-direction:column;gap:6px;max-height:34dvh;overflow-y:auto}
+.hs-li{display:grid;grid-template-columns:1fr 1.3fr auto;gap:8px;align-items:center;padding:9px 11px;border-radius:14px;background:#fff;font-size:11.5px}
+.hs-li b{display:block;font-weight:800}.hs-li small{display:block;color:var(--mute);font-weight:600;font-size:10.5px}
+.hs-b{display:inline-block;padding:2px 8px;border-radius:99px;background:#FDE3EF;color:#BE185D;font-weight:800;font-size:10.5px}
+.hs-r{text-align:right}.hs-s{color:#EC4899!important;letter-spacing:1px}
+.hs-empty{font-size:12px;color:var(--mute);font-weight:600;text-align:center;margin:14px 0}
+.btn:disabled{opacity:.4}
+#completeModal .sheet.c{overflow-y:auto}
 .toast{position:fixed;left:50%;bottom:calc(var(--sb) + 112px);transform:translateX(-50%);background:#2A1330;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:80;animation:up .4s cubic-bezier(.32,.72,0,1)}
 </style>
 </head>
@@ -197,7 +227,7 @@ body::before{display:none}
    <div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" fill="none"><path d="M11 12V9c0-3.4 10-3.4 10 0v3" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="16" cy="19.5" r="8.5" fill="#fff"/><circle cx="13" cy="16.5" r="2.2" fill="#F9A8D4"/></svg></div>
    <div>
     <h1>Kettlebell<b>Pink</b></h1>
-    <div class="sub"><span id="wakeBadge"><i></i><span id="wakeText">Awake Ready</span></span><span><strong id="elapsedClock">00:00</strong> / 32:00</span></div>
+    <div class="sub"><span id="wakeBadge"><i></i><span id="wakeText">Awake Ready</span></span><span><strong id="elapsedClock">00:00</strong> / <span id="totalClock">35:00</span></span></div>
    </div>
   </div>
   <div class="tools">
@@ -242,6 +272,7 @@ body::before{display:none}
   <div class="badges">
    <div id="bellBadge" data-k="bw"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="rgba(255,255,255,.28)"/><path d="M12 13v-2c0-3 8-3 8 0v2" stroke="#fff" stroke-width="2" stroke-linecap="round"/><circle cx="16" cy="19" r="6" fill="#fff"/></svg><span id="bellBadgeText">BODYWEIGHT</span></div>
    <div class="rep"><span id="repBadgeText">40 SEC FLOW</span></div>
+   <div id="stancePill" class="stance-pill hidden"><span aria-hidden="true">👣</span><span id="stancePillText"></span></div>
   </div>
   <h2 id="exerciseTitle">Kang Squats</h2>
   <p id="setVariationLabel"></p>
@@ -289,9 +320,9 @@ body::before{display:none}
 
 <div id="timelineModal" class="modal hidden" onclick="if(event.target===this)closeModal('timelineModal')">
  <div class="sheet"><div class="grab"></div>
-  <div class="sh"><div><h3>32:00 Workout Blueprint</h3><p>Tap any interval to jump to it</p></div><button class="x" onclick="closeModal('timelineModal')">✕</button></div>
+  <div class="sh"><div><h3 id="blueprintTitle">35:00 Workout Blueprint</h3><p>Tap any interval to jump to it</p></div><button class="x" onclick="closeModal('timelineModal')">✕</button></div>
   <div id="timelineList"></div>
-  <div class="sf"><button class="btn" onclick="resetWorkout()">Reset Session</button><button class="btn p" onclick="closeModal('timelineModal')">Back to Timer</button></div>
+  <div class="sf" style="gap:8px"><button class="btn" style="padding:12px 12px" onclick="resetWorkout()">Reset Session</button><button id="finishEarlyBtn" class="btn" style="padding:12px 12px" onclick="finishWorkoutEarly()" disabled>Finish Early</button><button class="btn p" style="padding:12px 12px" onclick="closeModal('timelineModal')">Back to Timer</button></div>
  </div>
 </div>
 
@@ -324,25 +355,39 @@ body::before{display:none}
  </div>
 </div>
 
-<div id="checkInModal" class="modal hidden" style="align-items:center" onclick="if(event.target===this)closeModal('checkInModal')">
- <div class="sheet c">
-  <div class="badge-i">🩷</div>
-  <h3>Session Check-In</h3>
-  <p>Select your workout day &amp; time to log this week’s progress. Tap any completed day pill to edit.</p>
-  <div class="wk-strip" id="checkInWeekStrip"></div>
-  <div class="wk-log" id="checkInWeekLog"></div>
-  <p id="checkInWeekEmpty" class="hidden" style="font-size:12px;margin:6px 0">Nothing logged yet this week.</p>
-  <button id="checkInShareBtn" class="btn hidden" style="width:100%;margin-bottom:8px" onclick="shareWeeklySummary()">Copy / Share Week</button>
-  <div class="time-row">
-   <div><label for="sessionTimeInput">Session Time</label><small id="checkInWeekLabel">This Week’s Progress</small></div>
-   <input id="sessionTimeInput" class="time-in" type="time" />
+<div id="checkInModal" class="modal hidden" onclick="if(event.target===this)closeModal('checkInModal')">
+ <div class="sheet"><div class="grab"></div>
+  <div class="sh"><div><h3>Session Check-In</h3><p id="checkInWeekLabel">This Week’s Progress</p></div><button class="x" onclick="closeModal('checkInModal')">✕</button></div>
+  <div class="tabs"><button id="tabSetup" class="tab on" onclick="switchCheckInTab('setup')">Setup &amp; This Week</button><button id="tabHistory" class="tab" onclick="switchCheckInTab('history')">Progress &amp; History</button></div>
+  <div class="sb" id="paneSetup">
+   <div id="setupLock" class="lockbar hidden">Session in progress. <button type="button" onclick="resetFromSetup()">Reset it</button> to change Level, Timing or Kettlebells.</div>
+   <div class="grp"><label>Level</label><div class="seg" id="levelSeg"></div><small id="levelNote"></small></div>
+   <div class="grp"><label>Timing</label><div class="seg" id="timingSeg"></div><small id="timingNote"></small></div>
+   <div class="grp"><label>Kettlebells (choose 1–3)</label><div class="chips" id="bellChips"></div><small id="bellNote"></small></div>
+   <div class="grp"><label>This Week</label>
+    <div class="wk-strip" id="checkInWeekStrip" style="margin:0 0 8px"></div>
+    <div class="time-row" style="margin-bottom:8px">
+     <div><label for="sessionTimeInput">Session Time</label><small>Tap the selected day again to log or clear it</small></div>
+     <input id="sessionTimeInput" class="time-in" type="time" />
+    </div>
+    <div class="wk-log" id="checkInWeekLog"></div>
+    <p id="checkInWeekEmpty" class="hidden" style="font-size:12px;margin:6px 0;color:var(--mute);font-weight:600">Nothing logged yet this week.</p>
+    <button id="checkInShareBtn" class="btn hidden" style="width:100%" onclick="shareWeeklySummary()">Copy / Share Week</button>
+   </div>
   </div>
-  <div style="display:flex;gap:8px">
-   <button class="btn" style="flex:1" onclick="closeModal('checkInModal')">Browse First</button>
-   <button class="btn p" style="flex:1.4" onclick="confirmCheckInAndStart()">Confirm &amp; Ready</button>
+  <div class="sb hidden" id="paneHistory">
+   <div class="hcards" id="histCards"></div>
+   <div class="hlist" id="histList"></div>
+   <div class="grp" style="margin-top:12px"><label>Backup</label>
+    <div style="display:flex;gap:8px"><button class="btn" style="flex:1" onclick="exportHistoryJSON()">Export JSON</button><button class="btn" style="flex:1" onclick="document.getElementById('importFile').click()">Import JSON</button></div>
+    <small>Keep a copy so Safari cache clears never erase your progress. Import merges, it never overwrites.</small>
+    <input id="importFile" type="file" accept="application/json,.json" class="hidden" onchange="importHistoryJSON(this)" />
+   </div>
   </div>
+  <div class="sf"><button class="btn" style="flex:1" onclick="closeModal('checkInModal')">Browse First</button><button class="btn p" style="flex:1.4;margin-left:8px" onclick="confirmCheckInAndStart()">Confirm &amp; Ready</button></div>
  </div>
 </div>
+
   <script>
     // =========================================================================
     // 0. PWA: INSTALL PROMPT, SERVICE WORKER & UPDATE TOAST
@@ -398,469 +443,561 @@ body::before{display:none}
     }
 
     // =========================================================================
-    // 1. COMPLETE 32:00 WORKOUT TIMELINE DATA (Warm-Up, 3 Rounds, Cool-Down)
+    // 1. WORKOUT SETUP, EXERCISE CATALOG (3 levels x 9 slots) & EXACT-TIMING PLAN GENERATOR
     // =========================================================================
-    const BASE_CIRCUIT = [
-      {
-        id: 'goblet_squat',
-        num: 1,
-        circuit: 'Circuit 1 • Lower Body',
-        title: '1. Goblet Squat',
-        bell: '8 KG PINK BELL',
-        bellType: '8kg',
-        reps: '12–14 REPS',
-        tempo: '3s Down • 1s Pause',
-        anim: 'goblet_squat',
-        sets: {
-          1: { label: 'Set 1 of 3 • Two-Hand Horn Grip', cue: 'Hold the 8 kg pink bell tight at your chest with elbows tucked inside knees. Lower for 3 seconds, pause 1 second at the bottom, and drive up through midfoot.' },
-          2: { label: 'Set 2 of 3 • Two-Hand Horn Grip', cue: 'Keep chest proud and ribs stacked over pelvis. Controlled 3-second descent, 1-second bottom pause, strong drive up.' },
-          3: { label: 'Set 3 of 3 • Optional 1.5 Pulse', cue: 'Same 12–14 reps with 8 kg—add a controlled half-way pulse at the bottom of each squat for extra glute and quad burn.' }
-        }
-      },
-      {
-        id: 'staggered_deadlift',
-        num: 2,
-        circuit: 'Circuit 1 • Lower Body',
-        title: '2. Staggered Deadlift',
-        bell: '8 KG PINK BELL',
-        bellType: '8kg',
-        reps: '10–12 REPS',
-        tempo: '3s Controlled Hinge',
-        anim: 'staggered_deadlift',
-        sets: {
-          1: { label: 'Set 1 of 3 • Right Leg Lead', cue: 'Plant right foot forward (80% load) and pop left toe behind for balance (20% load). Hold 8 kg in left hand, hinge 3s down, snap hips tall.' },
-          2: { label: 'Set 2 of 3 • Left Leg Lead', cue: 'Plant left foot forward (80% load) and pop right toe behind for balance. Hold 8 kg in right hand, keep bell tight to shin, drive hips forward.' },
-          3: { label: 'Set 3 of 3 • Bilateral Deadlift + Clean', cue: '12 reps with feet parallel! Hinge down with 8 kg for 3 seconds, then snap hips forward to clean the pink bell smoothly to chest height.' }
-        }
-      },
-      {
-        id: 'bulgarian_lunge',
-        num: 3,
-        circuit: 'Circuit 1 • Lower Body',
-        title: '3. Bulgarian Split Lunge',
-        bell: '8 KG PINK BELL',
-        bellType: '8kg',
-        reps: '8–10 REPS',
-        tempo: '3s Slow Lower',
-        anim: 'bulgarian_lunge',
-        sets: {
-          1: { label: 'Set 1 of 3 • Right Leg Forward', cue: 'Place left laces on bench/couch, right foot forward. Hold 8 kg at side or chest, drop back knee straight down for 3 seconds, push through front heel.' },
-          2: { label: 'Set 2 of 3 • Left Leg Forward', cue: 'Place right laces on bench/couch, left foot forward. Hinge slightly forward to bias glutes or stay upright for quads. 3-second lower.' },
-          3: { label: 'Set 3 of 3 • Alternating Step-Back Lunge', cue: '14 total reps (7/leg) on the mat with 8 kg. Step back into a lunge and pass the pink bell side-to-side around the front leg at the top.' }
-        }
-      },
-      {
-        id: 'three_point_row',
-        num: 4,
-        circuit: 'Circuit 2 • Upper Body',
-        title: '4. 3-Point Single-Arm Row',
-        bell: '8 KG PINK BELL',
-        bellType: '8kg',
-        reps: '10–12 REPS',
-        tempo: '1s Squeeze • 3s Lower',
-        anim: 'three_point_row',
-        sets: {
-          1: { label: 'Set 1 of 3 • Right Arm Row', cue: 'Brace left hand on bench/couch with flat back parallel to floor. Pull 8 kg elbow toward your right hip pocket, squeeze 1s, lower for 3s.' },
-          2: { label: 'Set 2 of 3 • Left Arm Row', cue: 'Brace right hand on bench/couch with core tight. Row 8 kg toward left hip pocket without rotating shoulders; controlled 3-second lower.' },
-          3: { label: 'Set 3 of 3 • Alternating Bent-Over Row', cue: '14 total reps (7/arm) from a freestanding hinged stance on the floor (no bench). Alternate rowing the 8 kg bell smoothly.' }
-        }
-      },
-      {
-        id: 'shoulder_press',
-        num: 5,
-        circuit: 'Circuit 2 • Upper Body',
-        title: '5. Kettlebell Shoulder Press',
-        bell: '6 KG PINK BELL',
-        bellType: '6kg',
-        reps: '8–10 REPS',
-        tempo: 'Strict Press • 3s Lower',
-        anim: 'shoulder_press',
-        sets: {
-          1: { label: 'Set 1 of 3 • Right Arm Single Press (6 kg)', cue: 'Rack the 6 kg pink bell at your right shoulder, stack ribs tightly over hips (no lower-back arch), press straight overhead, lower for 3s.' },
-          2: { label: 'Set 2 of 3 • Left Arm Single Press (6 kg)', cue: 'Rack the 6 kg pink bell at your left shoulder, brace glutes and abs, press bicep by ear overhead, and control the 3-second descent.' },
-          3: { label: 'Set 3 of 3 • Two-Hand Horn Press (8 kg)', cue: 'Switch to 8 kg! Hold by the horns at chest height and press straight overhead for 12 crisp reps with ribs locked down.' }
-        }
-      },
-      {
-        id: 'hollow_chest_press',
-        num: 6,
-        circuit: 'Circuit 2 • Upper Body',
-        title: '6. Hollow Rock Chest Press',
-        bell: '8 KG PINK BELL',
-        bellType: '8kg',
-        reps: '10–12 REPS',
-        tempo: 'Hollow Hold • 3s Lower',
-        anim: 'hollow_chest_press',
-        sets: {
-          1: { label: 'Set 1 of 3 • Hollow Body Horn Press', cue: 'Lie on mat holding 8 kg by the horns. Float shoulder blades and extend legs into a hollow hold (or bend knees), press up, lower 3s until elbows tap.' },
-          2: { label: 'Set 2 of 3 • Hollow Body Horn Press', cue: 'Keep lower back glued to the mat! Press 8 kg straight over chest and lower with control for 3 seconds.' },
-          3: { label: 'Set 3 of 3 • Horn Press or Single-Arm Floor Press', cue: '10–12 hollow horn presses with 8 kg—or perform 8 single-arm floor presses per side for extra chest and core focus.' }
-        }
-      },
-      {
-        id: 'kb_swing',
-        num: 7,
-        circuit: 'Circuit 3 • Total Body & Core',
-        title: '7. Kettlebell Swing',
-        bell: '8 KG PINK BELL',
-        bellType: '8kg',
-        reps: '20 REPS',
-        tempo: 'Explosive Hip Snap',
-        anim: 'kb_swing',
-        sets: {
-          1: { label: 'Set 1 of 3 • Two-Hand Power Swing', cue: 'Engage lats ("break the pink bell handle"), hike deep between upper thighs, and snap hips forcefully to float the 8 kg bell to chest height.' },
-          2: { label: 'Set 2 of 3 • Two-Hand Power Swing', cue: 'Keep the 8 kg bell snappy and crisp! Stand tall in a vertical plank at the top without leaning back.' },
-          3: { label: 'Set 3 of 3 • Final 20 Explosive Swings', cue: 'Drive through heels and squeeze glutes hard at the top of every rep—let hip power float the weight.' }
-        }
-      },
-      {
-        id: 'lateral_lunge_press',
-        num: 8,
-        circuit: 'Circuit 3 • Total Body & Core',
-        title: '8. Lateral Lunge, Clean & Press',
-        bell: '6 KG PINK BELL',
-        bellType: '6kg',
-        reps: '8 REPS',
-        tempo: 'Lunge → Rack Clean → Press',
-        anim: 'lateral_lunge_press',
-        sets: {
-          1: { label: 'Set 1 of 3 • Step Right (6 kg)', cue: 'With 6 kg bell, step wide to the right sitting hips back into the bent right knee, push off to clean bell to rack, and press overhead.' },
-          2: { label: 'Set 2 of 3 • Step Left (6 kg)', cue: 'With 6 kg bell, step wide to the left keeping right leg straight, drive off left foot into a smooth rack clean, and press overhead.' },
-          3: { label: 'Set 3 of 3 • Alternating Lateral Lunge + Clean (8 kg)', cue: 'Switch to 8 kg! Perform 12 total reps (6/side) alternating right and left lateral lunges with a rack clean—drop the overhead press.' }
-        }
-      },
-      {
-        id: 'oblique_march',
-        num: 9,
-        circuit: 'Circuit 3 • Total Body & Core',
-        title: '9. Oblique Side Bend & Knee March',
-        bell: '8 KG PINK BELL',
-        bellType: '8kg',
-        reps: '8–10 REPS',
-        tempo: 'Bend → Tall March',
-        anim: 'oblique_march',
-        sets: {
-          1: { label: 'Set 1 of 3 • Bell in Right Hand', cue: 'Hold 8 kg at your right side. Perform a controlled lateral side bend to the right, return tall, and march your inside (left) knee to hip height.' },
-          2: { label: 'Set 2 of 3 • Bell in Left Hand', cue: 'Hold 8 kg at your left side. Bend toward the bell, brace core upright, and drive your inside (right) knee slowly to hip height.' },
-          3: { label: 'Set 3 of 3 • Goblet High-Knee March', cue: '16 total slow marches (8/leg) holding the 8 kg pink bell tight at your chest—focus on anti-rotation core stability.' }
-        }
+    const WEIGHT_CHOICES = [5, 6, 8, 10, 12, 16, 20, 24];
+    const LEVELS = ['Beginner', 'Medium', 'Hard'];
+
+    // Every preset hits its target to the second. Water-break and cool-down transition padding are DERIVED
+    // from the preset totals below (see generateWorkoutPlan), so there is zero drift.
+    const TIMING_PRESETS = {
+      'Quick 15':    { total: 900,  rounds: 2, warmTotal: 120, warmWork: 25, roundTotal: 345, work: 25, rest: 12, coolTotal: 90,  hold: 25 },
+      'Normal 25':   { total: 1500, rounds: 3, warmTotal: 150, warmWork: 30, roundTotal: 410, work: 30, rest: 14, coolTotal: 120, hold: 35 },
+      'Extended 35': { total: 2100, rounds: 3, warmTotal: 180, warmWork: 40, roundTotal: 590, work: 45, rest: 18, coolTotal: 150, hold: 45 }
+    };
+    const TIMINGS = Object.keys(TIMING_PRESETS);
+
+    const PREFS_KEY = 'kbp_workout_prefs_v1';
+    const DEFAULT_PREFS = { level: 'Hard', timing: 'Extended 35', bells: [6, 8] };   // = the original flagship routine
+
+    function sanitizePrefs(q) {
+      const out = { level: DEFAULT_PREFS.level, timing: DEFAULT_PREFS.timing, bells: DEFAULT_PREFS.bells.slice() };
+      if (q && LEVELS.includes(q.level)) out.level = q.level;
+      if (q && TIMING_PRESETS[q.timing]) out.timing = q.timing;
+      if (q && Array.isArray(q.bells)) {
+        const b = [...new Set(q.bells.map(Number).filter(w => WEIGHT_CHOICES.includes(w)))].sort((a, z) => a - z).slice(0, 3);
+        if (b.length) out.bells = b;
       }
+      return out;
+    }
+    function loadWorkoutPrefs() {
+      try { return sanitizePrefs(JSON.parse(localStorage.getItem(PREFS_KEY))); } catch (e) { return sanitizePrefs(null); }
+    }
+    function saveWorkoutPrefs() {
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(workoutPrefs)); } catch (e) {}
+    }
+    // Extended 35 always runs the flagship Hard routine; the chosen Level applies to Quick 15 / Normal 25.
+    const effectiveLevel = p => p.timing === 'Extended 35' ? 'Hard' : p.level;
+    let workoutPrefs = loadWorkoutPrefs();
+
+    // Light / mid / heavy assignment from 1-3 chosen kettlebells (sorted ascending).
+    function assignBells(sel) {
+      const b = sel.slice().sort((a, z) => a - z);
+      if (b.length === 1) return { light: b[0], mid: b[0], heavy: b[0] };
+      if (b.length === 2) return { light: b[0], mid: b[1], heavy: b[1] };
+      return { light: b[0], mid: b[1], heavy: b[2] };
+    }
+
+    // ---- Exercise catalog -------------------------------------------------------------------------------
+    // Fields: title, circuit, load ('light'|'mid'|'heavy'), load3 (round-3 load override), reps ('lo–hi UNIT' at a
+    // 38s set, scaled to the preset), reps3, tempo, anim, anim3 (round-3 animation override), animD (seconds per
+    // animation cycle override), stance[3], flip ('foot'|'arm'|'step'|'knee'), setup (tip shown on the rest BEFORE
+    // this move), r[1..3] = {label, cue, say}.  {kg} = this step's bell, {up} = "Switch to X kg!" when the bell
+    // changed since the previous round.
+    const HARD_BASE = [
+ {
+  "num": 1,
+  "id": "goblet_squat",
+  "title": "Goblet Squat",
+  "reps": "12–14 REPS",
+  "tempo": "3s Down • 1s Pause",
+  "anim": "goblet_squat",
+  "circuit": "Lower Body",
+  "rounds": {
+   "1": {
+    "label": "Two-Hand Horn Grip",
+    "cue": "Hold the {kg} kg pink bell tight at your chest with elbows tucked inside knees. Lower for 3 seconds, pause 1 second at the bottom, and drive up through midfoot.",
+    "say": "Goblet Squat, pick up your {kg} kilogram pink kettlebell. Hold the bell by the horns tight at your chest with elbows tucked in. Lower slowly for three seconds, pause at the bottom, and drive up through your heels."
+   },
+   "2": {
+    "label": "Two-Hand Horn Grip",
+    "cue": "Keep chest proud and ribs stacked over pelvis. Controlled 3-second descent, 1-second bottom pause, strong drive up.",
+    "say": "Goblet Squat, round two with your {kg} kilogram pink kettlebell. Hold it tight at your chest, sink deep for three seconds, pause one second at the bottom, and power straight up."
+   },
+   "3": {
+    "label": "Optional 1.5 Pulse",
+    "cue": "Same pace with {kg} kg—add a controlled half-way pulse at the bottom of each squat for extra glute and quad burn.",
+    "say": "Final round of Goblet Squats with your {kg} kilogram pink kettlebell. Hold by the horns at your chest, lower for three seconds, and add a small bottom pulse before standing tall."
+   }
+  }
+ },
+ {
+  "num": 2,
+  "id": "staggered_deadlift",
+  "title": "Staggered Deadlift",
+  "reps": "10–12 REPS",
+  "tempo": "3s Controlled Hinge",
+  "anim": "staggered_deadlift",
+  "circuit": "Lower Body",
+  "rounds": {
+   "1": {
+    "label": "Right Leg Lead",
+    "cue": "Plant right foot forward (80% load) and pop left toe behind for balance (20% load). Hold {kg} kg in left hand, hinge 3s down, snap hips tall.",
+    "say": "Staggered Deadlift, using your {kg} kilogram pink kettlebell. Plant your right foot forward, pop your left toe behind for balance, hold the bell in your left hand, hinge hips back for three seconds, and snap tall."
+   },
+   "2": {
+    "label": "Left Leg Lead",
+    "cue": "Plant left foot forward (80% load) and pop right toe behind for balance. Hold {kg} kg in right hand, keep bell tight to shin, drive hips forward.",
+    "say": "Staggered Deadlift, switching sides with your {kg} kilogram pink kettlebell. Plant your left foot forward, pop your right toe behind, hold the bell in your right hand, hinge three seconds down, and drive hips forward."
+   },
+   "3": {
+    "label": "Bilateral Deadlift + Clean",
+    "cue": "Feet parallel! Hinge down with {kg} kg for 3 seconds, then snap hips forward to clean the pink bell smoothly to chest height.",
+    "say": "Bilateral Deadlift plus Clean with your {kg} kilogram pink kettlebell. Set both feet parallel, hinge down for three seconds, then snap your hips forward to clean the bell smoothly to chest height."
+   }
+  }
+ },
+ {
+  "num": 3,
+  "id": "bulgarian_lunge",
+  "title": "Bulgarian Split Lunge",
+  "reps": "8–10 REPS",
+  "tempo": "3s Slow Lower",
+  "anim": "bulgarian_lunge",
+  "circuit": "Lower Body",
+  "rounds": {
+   "1": {
+    "label": "Right Leg Forward",
+    "cue": "Place left laces on bench/couch, right foot forward. Hold {kg} kg at side or chest, drop back knee straight down for 3 seconds, push through front heel.",
+    "say": "Bulgarian Split Lunge with your {kg} kilogram pink kettlebell. Place your left laces back on your bench or couch, right foot forward, hold the bell at your side or chest, and lower for three seconds."
+   },
+   "2": {
+    "label": "Left Leg Forward",
+    "cue": "Place right laces on bench/couch, left foot forward. Hinge slightly forward to bias glutes or stay upright for quads. 3-second lower.",
+    "say": "Bulgarian Split Lunge, left leg forward with your {kg} kilogram pink kettlebell. Place your right laces on the bench behind you, keep your torso steady, and lower slowly for three seconds."
+   },
+   "3": {
+    "label": "Alternating Step-Back Lunge",
+    "cue": "Alternate legs on the mat with {kg} kg. Step back into a lunge and pass the pink bell side-to-side around the front leg at the top.",
+    "say": "Alternating Step-Back Lunge with your {kg} kilogram pink kettlebell. Step back into a lunge on the mat and pass the bell smoothly around your front leg at the top."
+   }
+  }
+ },
+ {
+  "num": 4,
+  "id": "three_point_row",
+  "title": "3-Point Single-Arm Row",
+  "reps": "10–12 REPS",
+  "tempo": "1s Squeeze • 3s Lower",
+  "anim": "three_point_row",
+  "circuit": "Upper Body",
+  "rounds": {
+   "1": {
+    "label": "Right Arm Row",
+    "cue": "Brace left hand on bench/couch with flat back parallel to floor. Pull {kg} kg elbow toward your right hip pocket, squeeze 1s, lower for 3s.",
+    "say": "Three-Point Single-Arm Row with your {kg} kilogram pink kettlebell. Brace your left hand on the bench with a flat back, row the bell with your right arm toward your hip pocket, squeeze one second, and lower for three."
+   },
+   "2": {
+    "label": "Left Arm Row",
+    "cue": "Brace right hand on bench/couch with core tight. Row {kg} kg toward left hip pocket without rotating shoulders; controlled 3-second lower.",
+    "say": "Three-Point Single-Arm Row, left arm working with your {kg} kilogram pink kettlebell. Brace your right hand firmly on the bench, keep your core tight, and row the bell smoothly toward your left hip."
+   },
+   "3": {
+    "label": "Alternating Bent-Over Row",
+    "cue": "Alternate arms from a freestanding hinged stance on the floor (no bench). Alternate rowing the {kg} kg bell smoothly.",
+    "say": "Alternating Bent-Over Row with your {kg} kilogram pink kettlebell. Stand on the mat in a strong hip hinge, flat back, and alternate rowing the pink bell side to side."
+   }
+  }
+ },
+ {
+  "num": 5,
+  "id": "shoulder_press",
+  "title": "Kettlebell Shoulder Press",
+  "reps": "8–10 REPS",
+  "tempo": "Strict Press • 3s Lower",
+  "anim": "shoulder_press",
+  "circuit": "Upper Body",
+  "rounds": {
+   "1": {
+    "label": "Right Arm Single Press ({kg} kg)",
+    "cue": "Rack the {kg} kg pink bell at your right shoulder, stack ribs tightly over hips (no lower-back arch), press straight overhead, lower for 3s.",
+    "say": "Kettlebell Shoulder Press, using your {kg} kilogram pink kettlebell. Rack the bell at your right shoulder, lock your ribs down over your hips, and press straight overhead."
+   },
+   "2": {
+    "label": "Left Arm Single Press ({kg} kg)",
+    "cue": "Rack the {kg} kg pink bell at your left shoulder, brace glutes and abs, press bicep by ear overhead, and control the 3-second descent.",
+    "say": "Kettlebell Shoulder Press, left arm with your {kg} kilogram pink kettlebell. Rack the bell at your left shoulder, squeeze your glutes, press bicep by your ear, and lower slowly for three seconds."
+   },
+   "3": {
+    "label": "Two-Hand Horn Press ({kg} kg)",
+    "cue": "{up}Hold by the horns at chest height and press straight overhead with ribs locked down.",
+    "say": "Two-Hand Horn Press, with your {kg} kilogram pink kettlebell. Hold the bell by the horns right at chest height and press straight overhead."
+   }
+  }
+ },
+ {
+  "num": 6,
+  "id": "hollow_chest_press",
+  "title": "Hollow Rock Chest Press",
+  "reps": "10–12 REPS",
+  "tempo": "Hollow Hold • 3s Lower",
+  "anim": "hollow_chest_press",
+  "circuit": "Upper Body",
+  "rounds": {
+   "1": {
+    "label": "Hollow Body Horn Press",
+    "cue": "Lie on mat holding {kg} kg by the horns. Float shoulder blades and extend legs into a hollow hold (or bend knees), press up, lower 3s until elbows tap.",
+    "say": "Hollow Rock Chest Press on the mat with your {kg} kilogram pink kettlebell. Hold the bell by the horns over your chest, float your shoulder blades and legs into a hollow hold, and press up."
+   },
+   "2": {
+    "label": "Hollow Body Horn Press",
+    "cue": "Keep lower back glued to the mat! Press {kg} kg straight over chest and lower with control for 3 seconds.",
+    "say": "Hollow Rock Chest Press, set two with your {kg} kilogram pink kettlebell. Hold that hollow body tension—or bend your knees if needed—press straight up, and lower for three seconds until elbows tap."
+   },
+   "3": {
+    "label": "Horn Press or Single-Arm Floor Press",
+    "cue": "Hollow horn presses with {kg} kg—or alternate single-arm floor presses for extra chest and core focus.",
+    "say": "Final round of Hollow Chest Press with your {kg} kilogram pink kettlebell. Hold by the horns, maintain your hollow brace, and press with strong, smooth control."
+   }
+  }
+ },
+ {
+  "num": 7,
+  "id": "kb_swing",
+  "title": "Kettlebell Swing",
+  "reps": "20 REPS",
+  "tempo": "Explosive Hip Snap",
+  "anim": "kb_swing",
+  "circuit": "Total Body & Core",
+  "rounds": {
+   "1": {
+    "label": "Two-Hand Power Swing",
+    "cue": "Engage lats (\"break the pink bell handle\"), hike deep between upper thighs, and snap hips forcefully to float the {kg} kg bell to chest height.",
+    "say": "Kettlebell Swing, pick up your {kg} kilogram pink kettlebell with both hands. Hike the bell deep between your thighs and snap your hips forcefully to float it to chest height."
+   },
+   "2": {
+    "label": "Two-Hand Power Swing",
+    "cue": "Keep the {kg} kg bell snappy and crisp! Stand tall in a vertical plank at the top without leaning back.",
+    "say": "Kettlebell Swing, round two with your {kg} kilogram pink kettlebell. Pack your shoulders down, hinge back cleanly, and power crisp hip-driven swings."
+   },
+   "3": {
+    "label": "Final Explosive Swings",
+    "cue": "Drive through heels and squeeze glutes hard at the top of every rep—let hip power float the weight.",
+    "say": "Final round of Kettlebell Swings with your {kg} kilogram pink kettlebell. Give me crisp, explosive hip snaps and squeeze your glutes hard at the top of every single rep."
+   }
+  }
+ },
+ {
+  "num": 8,
+  "id": "lateral_lunge_press",
+  "title": "Lateral Lunge, Clean & Press",
+  "reps": "8 REPS",
+  "tempo": "Lunge → Rack Clean → Press",
+  "anim": "lateral_lunge_press",
+  "circuit": "Total Body & Core",
+  "rounds": {
+   "1": {
+    "label": "Step Right ({kg} kg)",
+    "cue": "With {kg} kg bell, step wide to the right sitting hips back into the bent right knee, push off to clean bell to rack, and press overhead.",
+    "say": "Lateral Lunge, Clean and Press with your {kg} kilogram pink kettlebell. Step wide to your right sitting hips back, push off to clean the bell to your shoulder rack, and press overhead."
+   },
+   "2": {
+    "label": "Step Left ({kg} kg)",
+    "cue": "With {kg} kg bell, step wide to the left keeping right leg straight, drive off left foot into a smooth rack clean, and press overhead.",
+    "say": "Lateral Lunge, Clean and Press to the left with your {kg} kilogram pink kettlebell. Step wide to your left keeping your right leg straight, drive up into a smooth rack clean, and press overhead."
+   },
+   "3": {
+    "label": "Alternating Lateral Lunge + Clean ({kg} kg)",
+    "cue": "{up}Alternate right and left lateral lunges with a rack clean—drop the overhead press.",
+    "say": "Alternating Lateral Lunge and Clean, with your {kg} kilogram pink kettlebell. Step wide side to side and clean the bell to chest rack on each rep, skipping the press."
+   }
+  }
+ },
+ {
+  "num": 9,
+  "id": "oblique_march",
+  "title": "Oblique Side Bend & Knee March",
+  "reps": "8–10 REPS",
+  "tempo": "Bend → Tall March",
+  "anim": "oblique_march",
+  "circuit": "Total Body & Core",
+  "rounds": {
+   "1": {
+    "label": "Bell in Right Hand",
+    "cue": "Hold {kg} kg at your right side. Perform a controlled lateral side bend to the right, return tall, and march your inside (left) knee to hip height.",
+    "say": "Oblique Side Bend and Knee March with your {kg} kilogram pink kettlebell in your right hand. Bend sideways to the right, stand tall, and march your left knee slowly up to hip height."
+   },
+   "2": {
+    "label": "Bell in Left Hand",
+    "cue": "Hold {kg} kg at your left side. Bend toward the bell, brace core upright, and drive your inside (right) knee slowly to hip height.",
+    "say": "Oblique Side Bend and Knee March, switching your {kg} kilogram pink kettlebell to your left hand. Bend toward the bell on your left, brace upright, and march your right knee to hip height."
+   },
+   "3": {
+    "label": "Goblet High-Knee March",
+    "cue": "Slow alternating marches holding the {kg} kg pink bell tight at your chest—focus on anti-rotation core stability.",
+    "say": "Goblet High-Knee March with your {kg} kilogram pink kettlebell. Hold the bell tight at your chest and march alternating knees slowly to hip height."
+   }
+  }
+ }
+];
+    const HARD_META = {
+      1: { load: 'heavy' },
+      2: { load: 'heavy', stance: ['RIGHT FOOT FORWARD', 'LEFT FOOT FORWARD', null], flip: 'foot', reps3: '12 REPS' },
+      3: { load: 'heavy', stance: ['RIGHT FOOT FORWARD', 'LEFT FOOT FORWARD', 'ALTERNATING SIDES'], flip: 'foot', reps3: '14 TOTAL REPS', setup: 'Set your back foot on the bench.' },
+      4: { load: 'heavy', stance: ['RIGHT ARM • LEFT FOOT FORWARD', 'LEFT ARM • RIGHT FOOT FORWARD', 'ALTERNATING SIDES'], flip: 'foot', reps3: '14 TOTAL REPS', setup: 'Set up your bench for the row.' },
+      5: { load: 'light', load3: 'mid', stance: ['RIGHT ARM • LEFT FOOT FORWARD', 'LEFT ARM • RIGHT FOOT FORWARD', null], flip: 'arm', reps3: '12 REPS' },
+      6: { load: 'heavy', setup: 'Lie back on the mat.' },
+      7: { load: 'heavy', setup: 'Roll up to standing.' },
+      8: { load: 'light', load3: 'mid', stance: ['STEP RIGHT', 'STEP LEFT', 'ALTERNATING SIDES'], flip: 'step', reps3: '12 REPS' },
+      9: { load: 'heavy', stance: ['LEFT KNEE MARCH • RIGHT HAND HOLD', 'RIGHT KNEE MARCH • LEFT HAND HOLD', null], flip: 'knee', reps3: '16 MARCHES' }
+    };
+    const HARD = HARD_BASE.map(e => Object.assign({}, e, HARD_META[e.num], { r: e.rounds }));
+
+    const R = (a, b, c) => ({ 1: { label: a[0], cue: a[1] }, 2: { label: b[0], cue: b[1] }, 3: { label: c[0], cue: c[1] } });
+
+    const BEGINNER = [
+      { title: 'Two-Hand Kettlebell Deadlift', circuit: 'Lower Body', load: 'mid', reps: '10–12 REPS', tempo: '3s Hinge • Tap • Stand', anim: 'deadlift_sym',
+        r: R(['Hip-Hinge Pattern', 'Stand hip-width and grip the {kg} kg pink bell by the horns. Push hips back with a flat spine, tap the bell lightly between your arches, then stand tall.'],
+             ['Hip-Hinge Pattern', 'Shoulders packed, weight in midfoot. Hinge for 3 seconds, keep the bell close to your shins, and squeeze your glutes at the top.'],
+             ['Hinge + 1s Pause', 'Same hinge with a 1-second pause just below the knees. Stay long through the spine before you stand.']) },
+      { title: 'Goblet Box Squat', circuit: 'Lower Body', load: 'light', reps: '10–12 REPS', tempo: '3s Sit-Back • Tap', anim: 'goblet_box_squat', setup: 'Place a sturdy chair behind you.',
+        r: R(['Sit Back to Chair', 'Hold the {kg} kg bell at your chest. Sit back until you lightly tap the chair, chest proud, then drive up through midfoot.'],
+             ['Sit Back to Chair', 'Elbows inside your knees and heels planted. Control the 3-second descent and stand without rocking.'],
+             ['Hover Over Chair', 'Same squat, but hover just above the chair for a beat instead of sitting down.']) },
+      { title: 'Static Split Squat', circuit: 'Lower Body', load: 'light', reps: '8–10 REPS', tempo: '2s Lower • Drive Up', anim: 'split_squat_floor',
+        stance: ['RIGHT FOOT FORWARD', 'LEFT FOOT FORWARD', 'ALTERNATING SIDES'], flip: 'foot', setup: 'Step into a long split stance.',
+        r: R(['Right Foot Forward', 'Both feet stay on the floor. Hold the {kg} kg bell at your chest (or go bodyweight), keep your front shin vertical, lower for 2 seconds and push through the front heel.'],
+             ['Left Foot Forward', 'Switch feet: left forward, right heel lifted behind. Stay tall and drop the back knee straight down.'],
+             ['Alternating Split Squats', 'Alternate the lead leg each rep, stepping back to centre in between. Keep your torso tall.']) },
+      { title: 'Two-Hand Bent-Over Row', circuit: 'Upper Body', load: 'mid', reps: '10–12 REPS', tempo: '1s Squeeze • 3s Lower', anim: 'row_sym', setup: 'Hinge forward with a flat back.',
+        r: R(['Two-Hand Horn Row', 'Hold the {kg} kg bell by the horns with both hands, hinge until your back is nearly parallel to the floor, and pull to your ribs. Squeeze 1 second, lower slowly.'],
+             ['Two-Hand Horn Row', 'Keep your neck long and ribs tight. Drive elbows back, not up, and never round your lower back.'],
+             ['Row + 2s Squeeze', 'Same row with a 2-second squeeze at the top for extra back and grip work.']) },
+      { title: 'Two-Hand Horn Press', circuit: 'Upper Body', load: 'light', reps: '8–10 REPS', tempo: 'Strict Press • 3s Lower', anim: 'shoulder_press@3',
+        r: R(['Two-Hand Horn Press', 'Hold the {kg} kg bell by the horns at your chest. Press straight overhead with ribs down and glutes tight, then lower for 3 seconds.'],
+             ['Two-Hand Horn Press', 'Stack ribs over hips with no lower-back arch. Press evenly with both hands.'],
+             ['Press + Overhead Pause', 'Same press with a 1-second lockout overhead before you lower.']) },
+      { title: 'Glute-Bridge Floor Press', circuit: 'Upper Body', load: 'mid', reps: '10–12 REPS', tempo: 'Bridge Hold • 3s Lower', anim: 'bridge_press', setup: 'Lie back on the mat, knees bent.',
+        r: R(['Bridge + Horn Press', 'Lie on your back, feet planted, hips lifted. Hold the {kg} kg bell by the horns, press up, and lower for 3 seconds.'],
+             ['Bridge + Horn Press', 'Keep your hips high and ribs down. Lower until your elbows tap the mat, then press.'],
+             ['Bridge Press + Pause', 'Hold the bridge and pause the bell 1 second above your chest on every rep.']) },
+      { title: 'Dead-Stop Hike & Swing', circuit: 'Total Body & Core', load: 'mid', reps: '12 REPS', tempo: 'Reset Every Rep', anim: 'kb_swing', animD: 2.6, setup: 'Roll up to standing.',
+        r: R(['Dead-Stop Swing', 'Park the {kg} kg bell on the floor each rep. Hike it back, snap your hips forward to chest height, then set it down to reset a flat back.'],
+             ['Dead-Stop Swing', 'Keep the reset calm and the hip snap crisp. Stand tall at the top without leaning back.'],
+             ['Dead-Stop Swing • Faster', 'Same dead-stop swings with a quicker reset. Let hip power float the bell.']) },
+      { title: 'Goblet Side Squat + Overhead Reach', circuit: 'Total Body & Core', load: 'light', reps: '8 REPS', tempo: 'Side Squat → Reach', anim: 'lateral_lunge_press',
+        stance: ['STEP RIGHT', 'STEP LEFT', 'ALTERNATING SIDES'], flip: 'step',
+        r: R(['Step Right', 'Hold the {kg} kg bell at your chest. Step wide to the right and sit into your right hip, then push back to centre and reach the bell overhead.'],
+             ['Step Left', 'Hold the {kg} kg bell at your chest. Step wide to the left and sit into your left hip, then push back to centre and reach the bell overhead.'],
+             ['Alternating Side Squats', 'Alternate sides every rep: step wide, sit into the hip, return to centre and reach overhead.']) },
+      { title: 'Suitcase Carry March', circuit: 'Core', load: 'mid', reps: '8–10 REPS', reps3: '16 MARCHES', tempo: 'Stand Tall • Slow Knee Lift', anim: 'oblique_march',
+        stance: ['LEFT KNEE MARCH • RIGHT HAND HOLD', 'RIGHT KNEE MARCH • LEFT HAND HOLD', null], flip: 'knee',
+        r: R(['Bell in Right Hand', 'Hold the {kg} kg bell at your right side like a suitcase. Stand tall without leaning and slowly lift your left knee to hip height.'],
+             ['Bell in Left Hand', 'Hold the {kg} kg bell at your left side like a suitcase. Stand tall without leaning and slowly lift your right knee to hip height.'],
+             ['Goblet March', 'Hold the {kg} kg bell tight at your chest and march alternating knees slowly with a tall spine.']) }
     ];
 
-    function buildFullTimeline() {
-      const steps = [];
-      const gap = (o) => steps.push(Object.assign({ type: 'rest', bellSwap: false, bellType: 'rest', tempo: 'Get Set', duration: 10, anim: 'rest_breathe', reps: '10 SEC GET SET', setLabel: 'Quick Reset • 10 Sec' }, o));
+    const MEDIUM = [
+      { title: 'Goblet Squat', circuit: 'Lower Body', load: 'heavy', reps: '12–14 REPS', tempo: '3s Down • 1s Pause', anim: 'goblet_squat',
+        r: R(['Two-Hand Horn Grip', 'Hold the {kg} kg bell at your chest with elbows inside your knees. Lower for 3 seconds, pause 1 second at the bottom, and drive up through midfoot.'],
+             ['Two-Hand Horn Grip', 'Keep your chest proud and ribs stacked over your pelvis. Controlled 3-second descent, 1-second pause, strong drive up.'],
+             ['Slow Pause Squat', 'Same squat with a slower 4-second lower and a 2-second pause at the bottom.']) },
+      { title: 'Kickstand Deadlift', circuit: 'Lower Body', load: 'mid', reps: '10–12 REPS', tempo: '3s Controlled Hinge', anim: 'staggered_deadlift', anim3: 'deadlift_sym',
+        stance: ['RIGHT FOOT FORWARD', 'LEFT FOOT FORWARD', null], flip: 'foot',
+        r: R(['Right Foot Forward', 'Plant your right foot flat (80% load) with your left toes behind for balance (20%). Hold the {kg} kg bell in your left hand, hinge for 3 seconds and feel the hamstring tension, then drive your hips forward.'],
+             ['Left Foot Forward', 'Plant your left foot flat (80% load) with your right toes behind for balance. Hold the {kg} kg bell in your right hand, keep it close to your shin, and drive your hips forward.'],
+             ['Bilateral Deadlift', 'Feet parallel. Hinge down with the {kg} kg bell for 3 seconds, keep it close to your shins, then snap your hips tall.']) },
+      { title: 'Reverse Lunge (Goblet Hold)', circuit: 'Lower Body', load: 'mid', reps: '8–10 REPS', tempo: '2s Step Back • Drive Up', anim: 'reverse_lunge',
+        stance: ['RIGHT FOOT FORWARD', 'LEFT FOOT FORWARD', 'ALTERNATING SIDES'], flip: 'foot',
+        r: R(['Right Foot Forward', 'Hold the {kg} kg bell at your chest. Step your left foot back softly into a lunge, drop the back knee, and drive through your front (right) heel.'],
+             ['Left Foot Forward', 'Hold the {kg} kg bell at your chest. Step your right foot back softly into a lunge and drive through your front (left) heel.'],
+             ['Alternating Reverse Lunge', 'Alternate legs, stepping back each rep and returning to standing. Keep the bell tight at your chest.']) },
+      { title: 'Supported Single-Arm Row', circuit: 'Upper Body', load: 'mid', reps: '10–12 REPS', tempo: '1s Squeeze • 3s Lower', anim: 'row_supported',
+        stance: ['RIGHT ARM • LEFT FOOT FORWARD', 'LEFT ARM • RIGHT FOOT FORWARD', 'ALTERNATING SIDES'], flip: 'foot', setup: 'Hinge forward and stagger your feet.',
+        r: R(['Right Arm Row', 'Brace your left forearm on your front (left) thigh with a flat back. Row the {kg} kg bell with your right arm toward your hip pocket, squeeze 1 second, lower for 3.'],
+             ['Left Arm Row', 'Brace your right forearm on your front (right) thigh with a flat back. Row the {kg} kg bell with your left arm toward your hip pocket, squeeze 1 second, lower for 3.'],
+             ['Alternating Bent-Over Row', 'Freestanding hip hinge with a flat back. Alternate rowing the {kg} kg bell side to side with control.']) },
+      { title: 'Single-Arm Strict Overhead Press', circuit: 'Upper Body', load: 'light', load3: 'mid', reps: '8–10 REPS', reps3: '12 REPS', tempo: 'Strict Press • 3s Lower', anim: 'shoulder_press',
+        stance: ['RIGHT ARM • LEFT FOOT FORWARD', 'LEFT ARM • RIGHT FOOT FORWARD', null], flip: 'arm',
+        r: R(['Right Arm Press ({kg} kg)', 'Rack the {kg} kg bell at your right shoulder. Brace glutes, keep the bicep by your ear at lockout, press straight overhead and lower for 3 seconds.'],
+             ['Left Arm Press ({kg} kg)', 'Rack the {kg} kg bell at your left shoulder. Brace glutes and abs, press straight overhead and control the 3-second descent.'],
+             ['Two-Hand Horn Press ({kg} kg)', '{up}Hold by the horns at chest height and press straight overhead with ribs locked down.']) },
+      { title: 'Two-Hand Floor Press', circuit: 'Upper Body', load: 'mid', reps: '10–12 REPS', tempo: 'Brace • Tap • Press', anim: 'floor_press', setup: 'Lie back with legs extended.',
+        r: R(['Legs Extended', 'Lie on your back with heels on the mat. Hold the {kg} kg bell by the horns, press straight up, and lower until your triceps gently tap the floor.'],
+             ['Strict Core Brace', 'Keep your lower back neutral and ribs down. Press over your chest with control.'],
+             ['Press + 1s Pause', 'Pause 1 second with your triceps resting on the floor before every press.']) },
+      { title: 'Two-Hand Russian Swing', circuit: 'Total Body & Core', load: 'heavy', reps: '16–20 REPS', tempo: 'Crisp Hip Snap', anim: 'kb_swing', setup: 'Roll up to standing.',
+        r: R(['Russian Swing to Chest', 'Hike the {kg} kg bell deep between your thighs and snap your hips forward to float it to chest height.'],
+             ['Russian Swing to Chest', 'Pack your shoulders, hinge back cleanly, and stand tall in a vertical plank at the top.'],
+             ['Final Power Swings', 'Drive through your heels and squeeze your glutes hard at the top of every rep.']) },
+      { title: 'Lateral Lunge + Rack Clean', circuit: 'Total Body & Core', load: 'light', load3: 'mid', reps: '8 REPS', reps3: '12 REPS', tempo: 'Lunge → Rack Clean', anim: 'lateral_lunge_press',
+        stance: ['STEP RIGHT', 'STEP LEFT', 'ALTERNATING SIDES'], flip: 'step',
+        r: R(['Step Right ({kg} kg)', 'Step wide to the right and sit your hips back, then drive off the right foot and clean the {kg} kg bell smoothly to your shoulder rack.'],
+             ['Step Left ({kg} kg)', 'Step wide to the left, then drive off the left foot and clean the {kg} kg bell smoothly to your shoulder rack.'],
+             ['Alternating Lunge + Clean ({kg} kg)', '{up}Alternate right and left lateral lunges, cleaning the bell to your rack on every rep.']) },
+      { title: 'Kettlebell Rack March', circuit: 'Core', load: 'mid', reps: '8–10 REPS', reps3: '16 MARCHES', tempo: 'Rack • Tall March', anim: 'oblique_march',
+        stance: ['LEFT KNEE MARCH • RIGHT HAND RACK', 'RIGHT KNEE MARCH • LEFT HAND RACK', null], flip: 'knee',
+        r: R(['Bell Racked Right', 'Rack the {kg} kg bell at your right shoulder. Resist leaning toward it and slowly march your left knee to hip height.'],
+             ['Bell Racked Left', 'Rack the {kg} kg bell at your left shoulder. Resist leaning toward it and slowly march your right knee to hip height.'],
+             ['Goblet March', 'Hold the {kg} kg bell at your chest and march alternating knees slowly. Fight rotation with your core.']) }
+    ];
+    const CATALOG = { Beginner: BEGINNER, Medium: MEDIUM, Hard: HARD };
 
-      // PHASE 1: DYNAMIC WARM-UP (2:50 = 170s)
-      steps.push({
-        type: 'warmup',
-        phase: 'Phase 1 • Dynamic Warm-Up',
-        title: 'Kang Squats + Shoulder Rotations',
-        setLabel: 'Warm-Up Drill 1 of 4',
-        bell: 'BODYWEIGHT',
-        bellType: 'bw',
-        reps: '40 SEC FLOW',
-        tempo: 'Continuous Mobility',
-        duration: 40,
-        anim: 'warmup_kang',
+    // Stance helpers: 'RIGHT ARM • LEFT FOOT FORWARD' -> 'Right arm, left foot forward'
+    const stanceNice = s => s ? s.replace(/\s*•\s*/g, ', ').toLowerCase().replace(/^./, c => c.toUpperCase()) : '';
+    // Stance-to-flip guarantee: the figure is mirrored so the demo always matches the badge and the spoken cue.
+    //   foot  -> LEFT FOOT FORWARD mirrors      (deadlifts, split squats, lunges, rows)
+    //   arm   -> LEFT ARM mirrors               (single-arm press)
+    //   step  -> STEP LEFT mirrors              (lateral lunges)
+    //   knee  -> RIGHT KNEE MARCH mirrors       (bell in the left hand)
+    function stanceFlip(mode, stance) {
+      if (!stance || !mode) return null;
+      if (/ALTERNATING/.test(stance)) return null;
+      if (mode === 'foot') return /LEFT FOOT FORWARD/.test(stance);
+      if (mode === 'arm') return /^LEFT ARM/.test(stance);
+      if (mode === 'step') return /STEP LEFT/.test(stance);
+      if (mode === 'knee') return /^RIGHT KNEE/.test(stance);
+      return null;
+    }
+
+    // Reps scale with the set length (the catalog is written for a 38s set).
+    function scaleReps(str, work) {
+      const m = String(str).match(/^(\d+)(?:–(\d+))?\s+(.+)$/);
+      if (!m) return str;
+      const f = work / 38, even = /TOTAL|MARCHES/.test(m[3]);
+      const sc = n => { let v = Math.max(4, Math.round(n * f)); if (even && v % 2) v++; return v; };
+      const lo = sc(+m[1]), hi = m[2] ? sc(+m[2]) : lo;
+      return (hi > lo ? `${lo}–${hi}` : `${lo}`) + ' ' + m[3];
+    }
+
+    const mmss = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    const spokenKg = kg => `${kg} kilogram`;
+
+    // ---- Generator ----------------------------------------------------------------------------------------
+    function generateWorkoutPlan(prefs) {
+      const P = TIMING_PRESETS[prefs.timing], level = effectiveLevel(prefs), cat = CATALOG[level];
+      const bells = assignBells(prefs.bells), distinct = new Set(prefs.bells).size > 1;
+      const rounds = P.rounds, W = P.work, REST = P.rest, H = P.hold;
+      // Derived padding: this is what removes drift.
+      const warmGap = (P.warmTotal - 4 * P.warmWork) / 2;
+      const water = P.roundTotal - 9 * W - 8 * REST;
+      const coolGap = P.coolTotal - 3 * H;
+      const steps = [];
+      const kgOf = (ex, round) => bells[(round === 3 && ex.load3) ? ex.load3 : ex.load];
+      const bellTxt = kg => `${kg} KG PINK BELL`;
+      const lightKg = bells.light;
+
+      const base = o => Object.assign({ bellSwap: false, bellType: 'bw', bell: 'BODYWEIGHT', tempo: 'Get Set', anim: 'rest_breathe' }, o);
+      const gap = (o, dur) => steps.push(base(Object.assign({ type: 'rest', bellType: 'rest', duration: dur, reps: `${dur} SEC GET SET`, setLabel: `Quick Reset • ${dur} Sec` }, o)));
+      const warm = (o) => steps.push(base(Object.assign({ type: 'warmup', seg: 0, phase: 'Phase 1 • Dynamic Warm-Up', duration: P.warmWork, reps: `${P.warmWork} SEC FLOW` }, o)));
+
+      // PHASE 1: DYNAMIC WARM-UP (4 drills + 2 transitions)
+      warm({ title: 'Kang Squats + Shoulder Rotations', setLabel: 'Warm-Up Drill 1 of 4', tempo: 'Continuous Mobility', anim: 'warmup_kang',
         cue: 'Hinge hips back, drop into a deep squat, lift hips, and stand tall; circle arms overhead to lower back at the top.',
-        voiceStart: 'Kang Squats with Shoulder Rotations, using just your bodyweight. Hinge your hips back into a hamstring stretch, drop into a deep squat, lift your hips, and stand tall while circling both arms overhead.'
-      });
-      steps.push({
-        type: 'warmup',
-        phase: 'Phase 1 • Dynamic Warm-Up',
-        title: 'Step-Back Lunges + Overhead Reach',
-        setLabel: 'Warm-Up Drill 2 of 4',
-        bell: 'BODYWEIGHT',
-        bellType: 'bw',
-        reps: '35 SEC FLOW',
-        tempo: 'Alternating Sides',
-        duration: 35,
-        anim: 'warmup_lunge',
+        voiceStart: 'Kang Squats with Shoulder Rotations, using just your bodyweight. Hinge your hips back into a hamstring stretch, drop into a deep squat, lift your hips, and stand tall while circling both arms overhead.' });
+      warm({ title: 'Step-Back Lunges + Overhead Reach', setLabel: 'Warm-Up Drill 2 of 4', tempo: 'Alternating Sides', anim: 'warmup_lunge',
         cue: 'Step back into a smooth split lunge while reaching both arms straight overhead; alternate legs continuously.',
-        voiceStart: 'Step-Back Lunges with Overhead Reach, bodyweight only. Step one foot back into a smooth lunge while reaching both arms straight overhead to open your hip flexors, alternating legs.'
-      });
-      steps.push({
-        type: 'warmup',
-        phase: 'Phase 1 • Dynamic Warm-Up',
-        title: 'Bodyweight Swings + Lateral Lunges',
-        setLabel: 'Warm-Up Drill 3 of 4',
-        bell: 'BODYWEIGHT',
-        bellType: 'bw',
-        reps: '35 SEC FLOW',
-        tempo: '5 Swings + 2 Lunges',
-        duration: 35,
-        anim: 'warmup_swing',
+        voiceStart: 'Step-Back Lunges with Overhead Reach, bodyweight only. Step one foot back into a smooth lunge while reaching both arms straight overhead to open your hip flexors, alternating legs.' });
+      warm({ title: 'Bodyweight Swings + Lateral Lunges', setLabel: 'Warm-Up Drill 3 of 4', tempo: '5 Swings + 2 Lunges', anim: 'warmup_swing',
         cue: 'Perform 5 snappy hip-hinge bodyweight swings followed by 2 wide side-to-side lateral lunges; repeat.',
-        voiceStart: 'Bodyweight Swings and Lateral Lunges, no bell needed yet. Give me five snappy hip-hinge swings, then step wide into two side-to-side lateral lunges, and repeat.'
-      });
+        voiceStart: 'Bodyweight Swings and Lateral Lunges, no bell needed yet. Give me five snappy hip-hinge swings, then step wide into two side-to-side lateral lunges, and repeat.' });
       gap({ seg: 0, phase: 'Phase 1 • Dynamic Warm-Up', title: 'Get to the Mat', bell: 'NEXT: MAT',
         cue: 'Lower down and lie on your back on the mat. Arms and legs ready for dead bugs.',
-        voiceStart: 'Nice flow. Come down to the mat and lie on your back.' });
-      steps.push({
-        type: 'warmup',
-        phase: 'Phase 1 • Dynamic Warm-Up',
-        title: 'Dead Bugs on Mat',
-        setLabel: 'Warm-Up Drill 4 of 4',
-        bell: 'BODYWEIGHT',
-        bellType: 'bw',
-        reps: '40 SEC FLOW',
-        tempo: 'Core Activation',
-        duration: 40,
-        anim: 'warmup_deadbug',
+        voiceStart: 'Nice flow. Come down to the mat and lie on your back.' }, warmGap);
+      warm({ title: 'Dead Bugs on Mat', setLabel: 'Warm-Up Drill 4 of 4', tempo: 'Core Activation', anim: 'warmup_deadbug',
         cue: 'Press lower back flat into the mat; slowly extend opposite arm and leg while exhaling, alternating sides.',
-        voiceStart: 'Dead Bugs on the mat, bodyweight core activation. Lie on your back, press your lower spine flat into the floor, and slowly extend opposite arm and leg as you exhale.'
-      });
+        voiceStart: 'Dead Bugs on the mat, bodyweight core activation. Lie on your back, press your lower spine flat into the floor, and slowly extend opposite arm and leg as you exhale.' });
+      const firstKg = kgOf(cat[0], 1);
+      gap({ seg: 0, bellSwap: distinct, phase: 'Phase 1 • Dynamic Warm-Up', title: `Stand Up & Grab ${firstKg} KG Bell`,
+        bell: `${distinct ? 'SWAP' : 'GRAB'}: ${firstKg} KG BELL`,
+        cue: `Roll to your side, push up to standing, and pick up your ${firstKg} kg pink bell for ${cat[0].title}.`,
+        voiceStart: `Roll to your side and stand up. Grab your ${spokenKg(firstKg)} pink kettlebell.` }, warmGap);
 
-      gap({ seg: 0, bellSwap: true, phase: 'Phase 1 • Dynamic Warm-Up', title: 'Stand Up & Grab 8 KG Bell', bell: 'SWAP: 8 KG BELL',
-        cue: 'Roll to your side, push up to standing, and pick up your 8 kg pink bell for Goblet Squats.',
-        voiceStart: 'Roll to your side and stand up. Grab your eight kilo bell.' });
-      // PHASE 2: 3 ROUNDS OF 9 EXERCISES (26:24 = 1584s)
-      // Each round: 9 exercises * 38s (342s) + 8 transitions (15-25s, 164s) + 33s water break = 539s on R1/R2; R3 has shorter transitions (156s) = 531s. Total = 1584s.
-      const VOICE_COACH_SCRIPTS = {
-        1: {
-          1: {
-            start: 'Goblet Squat, pick up your 8 kilogram pink kettlebell. Hold the bell by the horns tight at your chest with elbows tucked in. Lower slowly for three seconds, pause at the bottom, and drive up through your heels for twelve to fourteen reps.',
-          },
-          2: {
-            start: 'Goblet Squat, round two with your 8 kilogram pink kettlebell. Hold it tight at your chest, sink deep for three seconds, pause one second at the bottom, and power straight up.',
-          },
-          3: {
-            start: 'Final round of Goblet Squats with your 8 kilogram pink kettlebell. Hold by the horns at your chest, lower for three seconds, and add a small bottom pulse before standing tall.',
-          }
-        },
-        2: {
-          1: {
-            start: 'Staggered Deadlift, using your 8 kilogram pink kettlebell. Plant your right foot forward, pop your left toe behind for balance, hold the bell in your left hand, hinge hips back for three seconds, and snap tall for ten to twelve reps.',
-          },
-          2: {
-            start: 'Staggered Deadlift, switching sides with your 8 kilogram pink kettlebell. Plant your left foot forward, pop your right toe behind, hold the bell in your right hand, hinge three seconds down, and drive hips forward.',
-          },
-          3: {
-            start: 'Bilateral Deadlift plus Clean with your 8 kilogram pink kettlebell. Set both feet parallel, hinge down for three seconds, then snap your hips forward to clean the bell smoothly to chest height for twelve reps.',
-          }
-        },
-        3: {
-          1: {
-            start: 'Bulgarian Split Lunge with your 8 kilogram pink kettlebell. Place your left laces back on your bench or couch, right foot forward, hold the bell at your side or chest, and lower for three seconds for eight to ten reps.',
-          },
-          2: {
-            start: 'Bulgarian Split Lunge, left leg forward with your 8 kilogram pink kettlebell. Place your right laces on the bench behind you, keep your torso steady, and lower slowly for three seconds.',
-          },
-          3: {
-            start: 'Alternating Step-Back Lunge with your 8 kilogram pink kettlebell. Step back into a lunge on the mat and pass the bell smoothly around your front leg at the top for fourteen total reps.',
-          }
-        },
-        4: {
-          1: {
-            start: 'Three-Point Single-Arm Row with your 8 kilogram pink kettlebell. Brace your left hand on the bench with a flat back, row the bell with your right arm toward your hip pocket, squeeze one second, and lower for three.',
-          },
-          2: {
-            start: 'Three-Point Single-Arm Row, left arm working with your 8 kilogram pink kettlebell. Brace your right hand firmly on the bench, keep your core tight, and row the bell smoothly toward your left hip.',
-          },
-          3: {
-            start: 'Alternating Bent-Over Row with your 8 kilogram pink kettlebell. Stand on the mat in a strong hip hinge, flat back, and alternate rowing the pink bell side to side for fourteen total reps.',
-          }
-        },
-        5: {
-          1: {
-            start: 'Kettlebell Shoulder Press, using your lighter 6 kilogram pink kettlebell. Rack the bell at your right shoulder, lock your ribs down over your hips, and press straight overhead for eight to ten reps.',
-          },
-          2: {
-            start: 'Kettlebell Shoulder Press, left arm with your 6 kilogram pink kettlebell. Rack the bell at your left shoulder, squeeze your glutes, press bicep by your ear, and lower slowly for three seconds.',
-          },
-          3: {
-            start: 'Two-Hand Horn Press, upgraded to your 8 kilogram pink kettlebell. Hold the bell by the horns right at chest height and press straight overhead for twelve crisp reps.',
-          }
-        },
-        6: {
-          1: {
-            start: 'Hollow Rock Chest Press on the mat with your 8 kilogram pink kettlebell. Hold the bell by the horns over your chest, float your shoulder blades and legs into a hollow hold, and press up for ten to twelve reps.',
-          },
-          2: {
-            start: 'Hollow Rock Chest Press, set two with your 8 kilogram pink kettlebell. Hold that hollow body tension—or bend your knees if needed—press straight up, and lower for three seconds until elbows tap.',
-          },
-          3: {
-            start: 'Final round of Hollow Chest Press with your 8 kilogram pink kettlebell. Hold by the horns, maintain your hollow brace, and press with strong, smooth control.',
-          }
-        },
-        7: {
-          1: {
-            start: 'Kettlebell Swing, pick up your 8 kilogram pink kettlebell with both hands. Hike the bell deep between your thighs and snap your hips forcefully to float it to chest height for twenty explosive reps.',
-          },
-          2: {
-            start: 'Kettlebell Swing, round two with your 8 kilogram pink kettlebell. Pack your shoulders down, hinge back cleanly, and power twenty crisp hip-driven swings.',
-          },
-          3: {
-            start: 'Final twenty Kettlebell Swings with your 8 kilogram pink kettlebell. Give me crisp, explosive hip snaps and squeeze your glutes hard at the top of every single rep.',
-          }
-        },
-        8: {
-          1: {
-            start: 'Lateral Lunge, Clean and Press with your 6 kilogram pink kettlebell. Step wide to your right sitting hips back, push off to clean the bell to your shoulder rack, and press overhead for eight reps.',
-          },
-          2: {
-            start: 'Lateral Lunge, Clean and Press to the left with your 6 kilogram pink kettlebell. Step wide to your left keeping your right leg straight, drive up into a smooth rack clean, and press overhead.',
-          },
-          3: {
-            start: 'Alternating Lateral Lunge and Clean, switching up to your 8 kilogram pink kettlebell. Step wide side to side and clean the bell to chest rack on each rep for twelve total reps, skipping the press.',
-          }
-        },
-        9: {
-          1: {
-            start: 'Oblique Side Bend and Knee March with your 8 kilogram pink kettlebell in your right hand. Bend sideways to the right, stand tall, and march your left knee slowly up to hip height for eight to ten reps.',
-          },
-          2: {
-            start: 'Oblique Side Bend and Knee March, switching your 8 kilogram pink kettlebell to your left hand. Bend toward the bell on your left, brace upright, and march your right knee to hip height.',
-          },
-          3: {
-            start: 'Goblet High-Knee March with your 8 kilogram pink kettlebell. Hold the bell tight at your chest and march alternating knees slowly to hip height for sixteen total marches.',
-          }
-        }
-      };
-
-      for (let round = 1; round <= 3; round++) {
-        BASE_CIRCUIT.forEach((ex, idx) => {
-          const setInfo = ex.sets[round];
-          const isSet3BellUpgrade = round === 3 && (ex.num === 5 || ex.num === 8);
-          const activeBell = isSet3BellUpgrade ? '8 KG PINK BELL' : ex.bell;
-          const activeBellType = isSet3BellUpgrade ? '8kg' : ex.bellType;
-          const activeReps = (round === 3 && ex.num === 2) ? '12 REPS'
-            : (round === 3 && (ex.num === 3 || ex.num === 4)) ? '14 TOTAL REPS'
-            : (round === 3 && (ex.num === 5 || ex.num === 8)) ? '12 REPS'
-            : (round === 3 && ex.num === 9) ? '16 MARCHES'
-            : ex.reps;
-          const vScript = VOICE_COACH_SCRIPTS[ex.num][round];
-
+      // PHASE 2: STRENGTH ROUNDS (9 slots x work, 8 rests, water break)
+      let prevKg = firstKg;
+      for (let round = 1; round <= rounds; round++) {
+        cat.forEach((ex, idx) => {
+          const kg = kgOf(ex, round), prevRoundKg = round > 1 ? kgOf(ex, round - 1) : null, changed = prevRoundKg !== null && prevRoundKg !== kg;
+          const info = ex.r[round];
+          const subst = (t, speech) => t.replace(/\{up\}/g, changed ? `Switch to ${kg} kg! ` : '').replace(/\{kg\}( kg| kilogram)?/g, (m0, u) => u ? `${kg}${u}` : `${kg}`)
+            .replace(/\s+/g, ' ').trim();
+          const stance = ex.stance ? ex.stance[round - 1] : null;
+          const say = info.say ? subst(info.say) : null;
+          const cue = subst(info.cue);
+          const stanceSay = stance && /RIGHT|LEFT/.test(stance) ? stanceNice(stance) + '. ' : '';
+          const spokenCue = cue.replace(/(\d+) kg\b/g, '$1 kilogram').replace(/\(\d+% load\)/g, '');
+          const label = subst(info.label).replace(/^Set \d of \d • /, '');
+          const reps = scaleReps((round === 3 && ex.reps3) ? ex.reps3 : ex.reps, W);
+          const anim = (round === 3 && ex.anim3) ? ex.anim3 : ex.anim;
           steps.push({
-            type: 'work',
-            round: round,
-            exNum: ex.num,
-            phase: `Phase 2 • Round ${round}/3 • ${ex.circuit.split('•')[1].trim()}`,
-            title: ex.title,
-            setLabel: setInfo.label,
-            bell: activeBell,
-            bellType: activeBellType,
-            reps: activeReps,
-            tempo: ex.tempo,
-            duration: 38,
-            anim: ex.anim,
-            cue: setInfo.cue,
-            voiceStart: vScript.start
+            type: 'work', round, seg: round, exNum: idx + 1,
+            phase: `Phase 2 • Round ${round}/${rounds} • ${ex.circuit}`,
+            title: `${idx + 1}. ${ex.title}`,
+            setLabel: `Set ${round} of ${rounds} • ${label}`,
+            bell: bellTxt(kg), bellType: (distinct && kg === lightKg) ? '6kg' : '8kg', kg,
+            reps, tempo: ex.tempo, duration: W, anim, animD: ex.animD || 0,
+            stance: stance || undefined, flip: stanceFlip(ex.flip, stance),
+            cue, hasCustomSay: !!say, voiceStart: say || `${ex.title}, with your ${spokenKg(kg)} pink kettlebell. ${spokenCue}`
           });
+          prevKg = kg;
 
-          // Breather after exercise
-          if (idx < BASE_CIRCUIT.length - 1) {
-            const nextEx = BASE_CIRCUIT[idx + 1];
-            const nextBellType = (round === 3 && (nextEx.num === 5 || nextEx.num === 8)) ? '8kg' : nextEx.bellType;
-            const nextBell = (round === 3 && (nextEx.num === 5 || nextEx.num === 8)) ? '8 KG' : nextEx.bell.replace(' PINK BELL', '');
-            const isBellSwap = activeBellType !== nextBellType;
-            const _n = nextEx.num, _r12 = round < 3;
-            const restDur = _n === 6 ? 25 : (_n === 3 || _n === 4 || _n === 7) ? 20 : ((_n === 5 || _n === 8 || _n === 9) && _r12) ? 20 : 15;
-            const setupTip = {3: 'Set your back foot on the bench.', 4: 'Set up your bench for the row.', 6: 'Lie back on the mat.', 7: 'Roll up to standing.'}[_n] || '';
-            const cleanNextName = nextEx.title.replace(/^\d+\.\s*/, '');
-            const swapVoice = isBellSwap
-              ? `Swap to your ${nextBell.toLowerCase().replace('kg', 'kilogram')} pink kettlebell now for ${cleanNextName}.`
-              : `Keep your ${nextBell.toLowerCase().replace('kg', 'kilogram')} pink bell ready for ${cleanNextName}.`;
+          if (idx < cat.length - 1) {
+            const nx = cat[idx + 1], nkg = kgOf(nx, round), swap = nkg !== kg;
+            const tip = nx.setup || '', nStance = nx.stance ? nx.stance[round - 1] : null;
+            const nName = nx.title, nextTxt = nStance ? ` Next: ${stanceNice(nStance)}.` : '';
+            const swapVoice = swap ? `Swap to your ${spokenKg(nkg)} pink kettlebell now for ${nName}.` : `Keep your ${spokenKg(nkg)} pink bell ready for ${nName}.`;
             steps.push({
-              type: 'rest',
-              round: round,
-              bellSwap: isBellSwap,
-              phase: `Round ${round} of 3 • Quick Breather`,
-              title: isBellSwap ? `Bell Swap → ${nextBell} Pink Bell` : (setupTip ? setupTip.replace(/\.$/, '') : 'Catch Your Breath & Reset'),
-              setLabel: `${restDur}-Sec Transition • Stage ${nextBell} Pink Bell`,
-              bell: isBellSwap ? `SWAP: ${nextBell} BELL` : `NEXT: ${nextBell} BELL`,
-              bellType: 'rest',
-              reps: `${restDur} SEC REST`,
-              tempo: isBellSwap ? 'Switch Kettlebell' : 'Shake Out Grip',
-              duration: restDur,
-              anim: 'rest_breathe',
-              cue: `${isBellSwap ? 'Swap kettlebells now. ' : ''}${setupTip} Take a deep breath, shake out your grip, and get ready for ${nextEx.title} (${nextEx.sets[round].label}).`.replace(/\s+/g, ' ').trim(),
-              voiceStart: `Breather. ${swapVoice} ${setupTip}`.trim()
+              type: 'rest', round, seg: round, bellSwap: swap,
+              phase: `Round ${round} of ${rounds} • Quick Breather`,
+              title: swap ? `Bell Swap → ${nkg} KG Pink Bell` : (tip ? tip.replace(/\.$/, '') : 'Catch Your Breath & Reset'),
+              setLabel: `${REST}-Sec Transition • Stage ${nkg} KG Pink Bell`,
+              bell: swap ? `SWAP: ${nkg} KG BELL` : `NEXT: ${nkg} KG BELL`, bellType: 'rest',
+              reps: `${REST} SEC REST`, tempo: swap ? 'Switch Kettlebell' : 'Shake Out Grip', duration: REST, anim: 'rest_breathe', kg: nkg,
+              cue: `${swap ? 'Swap kettlebells now. ' : ''}${tip} Take a deep breath, shake out your grip, and get ready for ${nx.title}.${nextTxt}`.replace(/\s+/g, ' ').trim(),
+              voiceStart: `Breather. ${swapVoice} ${tip} ${stanceSay && nStance && /RIGHT|LEFT/.test(nStance) ? stanceNice(nStance) + '.' : ''}`.replace(/\s+/g, ' ').trim()
             });
           } else {
-            // End of round water break
-            const isLastRound = round === 3;
-            const waterDur = 33;
+            const last = round === rounds, nextTitle = cat[0].title;
+            const swapDown = last && bells.light !== kg;
             steps.push({
-              type: 'rest',
-              round: round,
-              bellSwap: isLastRound,
-              phase: isLastRound ? 'Strength Complete • Transition' : `End of Round ${round} • Water Break`,
-              title: isLastRound ? 'Grab 6 kg Bell for Cool-Down' : `Round ${round} Complete! Water Breather`,
-              setLabel: isLastRound ? 'Prepare for Spinal Decompression' : `Hydrate & Reset for Round ${round + 1}`,
-              bell: isLastRound ? 'SWAP: 6 KG BELL' : 'HYDRATE',
-              bellType: 'rest',
-              reps: `${waterDur} SEC BREAK`,
-              tempo: 'Deep Nasal Breaths',
-              duration: waterDur,
-              anim: 'rest_breathe',
-              cue: isLastRound
-                ? 'Amazing job finishing all 3 strength rounds! Grab your 6 kg pink kettlebell and slow your breathing for the cool-down.'
-                : `Great round! Sip some water, let your heart rate settle, and get ready for Round ${round + 1} starting with Goblet Squats.`,
-              voiceStart: isLastRound
-                ? 'Amazing job finishing all three strength rounds! Take thirty-three seconds to catch your breath, and swap to your 6 kilogram pink kettlebell for the decompression cool-down.'
-                : `Round ${round} complete! Take a thirty-three second water breather, slow your breathing, and get ready for Round ${round + 1} starting with Goblet Squats.`
+              type: 'rest', round, seg: round, bellSwap: swapDown,
+              phase: last ? 'Strength Complete • Transition' : `End of Round ${round} • Water Break`,
+              title: last ? (swapDown ? `Grab ${lightKg} KG Bell for Cool-Down` : 'Strength Complete • Keep Your Bell') : `Round ${round} Complete! Water Breather`,
+              setLabel: last ? 'Prepare for Spinal Decompression' : `Hydrate & Reset for Round ${round + 1}`,
+              bell: last ? `${swapDown ? 'SWAP' : 'KEEP'}: ${lightKg} KG BELL` : 'HYDRATE', bellType: 'rest', kg: last ? lightKg : undefined,
+              reps: `${water} SEC BREAK`, tempo: 'Deep Nasal Breaths', duration: water, anim: 'rest_breathe',
+              cue: last ? `Amazing job finishing all ${rounds} strength rounds! ${swapDown ? `Grab your ${lightKg} kg pink kettlebell` : 'Keep your pink kettlebell'} and slow your breathing for the cool-down.`
+                        : `Great round! Sip some water, let your heart rate settle, and get ready for Round ${round + 1} starting with ${nextTitle}.`,
+              voiceStart: last ? `Amazing job finishing all ${rounds} strength rounds! Take ${water} seconds to catch your breath${swapDown ? `, and swap to your ${spokenKg(lightKg)} pink kettlebell` : ''} for the decompression cool-down.`
+                               : `Round ${round} complete! Take a ${water} second water breather, slow your breathing, and get ready for Round ${round + 1} starting with ${nextTitle}.`
             });
           }
         });
       }
 
-      // PHASE 3: DECOMPRESSION COOL-DOWN (2:40 = 160s)
-      steps.push({
-        type: 'cooldown',
-        phase: 'Phase 3 • Decompression Cool-Down',
-        title: 'Jefferson Forward Curl',
-        setLabel: 'Cool-Down 1 of 3',
-        bell: '6 KG PINK BELL',
-        bellType: '6kg',
-        reps: '40 SEC STRETCH',
-        tempo: '4s Inhale • 6s Exhale',
-        duration: 40,
-        anim: 'cool_jefferson',
-        cue: 'Hold the 6 kg pink bell with both hands, tuck chin to chest, and slowly roll down one vertebra at a time toward ankles; pause 5s at bottom, roll up.',
-        voiceStart: 'Jefferson Forward Curl with your 6 kilogram pink kettlebell. Hold the bell with both hands, tuck your chin to your chest, and slowly roll down one vertebra at a time toward your ankles.'
-      });
-      gap({ seg: 4, phase: 'Phase 3 • Decompression Cool-Down', title: 'Come Down to Your Knees', bell: 'NEXT: MAT',
-        cue: 'Place the bell aside and lower into a half-kneeling lunge.',
-        voiceStart: 'Set your bell down. Lower into a half-kneeling lunge.' });
-      steps.push({
-        type: 'cooldown',
-        phase: 'Phase 3 • Decompression Cool-Down',
-        title: 'Kneeling Hip Flexor + Adductor Shift',
-        setLabel: 'Cool-Down 2 of 3 • 25s Right / 25s Left',
-        bell: 'BODYWEIGHT',
-        bellType: 'bw',
-        reps: '50 SEC STRETCH',
-        tempo: 'Switch Sides at 0:25',
-        duration: 50,
-        halfwayChime: 25,
-        anim: 'cool_hipflexor',
+      // PHASE 3: DECOMPRESSION COOL-DOWN (3 stretches + 1 transition)
+      const cseg = rounds + 1, cphase = 'Phase 3 • Decompression Cool-Down';
+      const cool = o => steps.push(base(Object.assign({ type: 'cooldown', seg: cseg, phase: cphase, duration: H, reps: `${H} SEC STRETCH` }, o)));
+      cool({ title: 'Jefferson Forward Curl', setLabel: 'Cool-Down 1 of 3', bell: bellTxt(lightKg), bellType: '6kg', kg: lightKg, tempo: '4s Inhale • 6s Exhale', anim: 'cool_jefferson',
+        cue: `Hold the ${lightKg} kg pink bell with both hands, tuck chin to chest, and slowly roll down one vertebra at a time toward ankles; pause at the bottom, roll up.`,
+        voiceStart: `Jefferson Forward Curl with your ${spokenKg(lightKg)} pink kettlebell. Hold the bell with both hands, tuck your chin to your chest, and slowly roll down one vertebra at a time toward your ankles.` });
+      gap({ seg: cseg, phase: cphase, title: 'Come Down to Your Knees', bell: 'NEXT: MAT',
+        cue: 'Place the bell aside and lower into a half-kneeling lunge.', voiceStart: 'Set your bell down. Lower into a half-kneeling lunge.' }, coolGap);
+      const half = Math.round(H / 2);
+      cool({ title: 'Kneeling Hip Flexor + Adductor Shift', setLabel: `Cool-Down 2 of 3 • ${H - half}s Right / ${half}s Left`, tempo: `Switch Sides at ${mmss(H - half)}`, anim: 'cool_hipflexor',
+        chimes: [{ at: half, label: 'SWITCH SIDES NOW! • Left Side', say: 'Switch legs now and open your left hip flexor.' }],
         cue: 'Half-kneeling lunge: tuck pelvis under to stretch the rear hip flexor, then gently glide front knee outward toward 45°. Switch legs at the chime.',
-        voiceStart: 'Kneeling Hip Flexor and Adductor Shift, bodyweight stretch. Come into a half-kneeling lunge, tuck your pelvis under to open the hip flexor, and gently glide your front knee outward.'
-      });
-      steps.push({
-        type: 'cooldown',
-        phase: 'Phase 3 • Decompression Cool-Down',
-        title: 'Tabletop Cat-Cow + Thread-the-Needle',
-        setLabel: 'Cool-Down 3 of 3 • 20s Cat-Cow / 20s Each Side',
-        bell: 'BODYWEIGHT',
-        bellType: 'bw',
-        reps: '60 SEC STRETCH',
-        tempo: 'Chimes at 0:40 & 0:20',
-        duration: 60,
-        customChimes: [40, 20],
-        anim: 'cool_catcow',
-        cue: '20s slow spinal cat-cow on hands and knees, then 20s per side sliding one arm under your torso with shoulder and ear resting on the mat.',
-        voiceStart: 'Tabletop Cat-Cow and Thread the Needle, bodyweight cool-down. Start on hands and knees with twenty seconds of slow, flowing spinal cat-cow breaths.'
-      });
+        voiceStart: 'Kneeling Hip Flexor and Adductor Shift, bodyweight stretch. Come into a half-kneeling lunge, tuck your pelvis under to open the hip flexor, and gently glide your front knee outward.' });
+      const ca = Math.round(H * 2 / 3), cb = Math.round(H / 3);
+      cool({ title: 'Tabletop Cat-Cow + Thread-the-Needle', setLabel: `Cool-Down 3 of 3 • ${H - ca}s Cat-Cow / ${ca - cb}s Right / ${cb}s Left`, tempo: `Chimes at ${mmss(H - ca)} & ${mmss(H - cb)}`, anim: 'cool_catcow',
+        chimes: [
+          { at: ca, label: `SWITCH! • Thread Right Arm (${ca - cb}s)`, say: 'Now slide your right arm underneath your torso, resting your shoulder and ear on the mat.' },
+          { at: cb, label: `SWITCH! • Thread Left Arm (${cb}s)`, say: 'Switch sides! Thread your left arm underneath and breathe slowly into your upper back.' }
+        ],
+        cue: `${H - ca}s slow spinal cat-cow on hands and knees, then ${ca - cb}s and ${cb}s sliding each arm under your torso with shoulder and ear resting on the mat.`,
+        voiceStart: 'Tabletop Cat-Cow and Thread the Needle, bodyweight cool-down. Start on hands and knees with slow, flowing spinal cat-cow breaths.' });
 
-      return steps;
+      const total = steps.reduce((a, s) => a + s.duration, 0);
+      if (total !== P.total) console.error(`Plan "${prefs.timing}" sums to ${total}s, expected ${P.total}s`);
+      return { steps, total, rounds, level, timing: prefs.timing, bells: prefs.bells.slice(), segs: ['Warm-Up', ...Array.from({ length: rounds }, (_, i) => `Round ${i + 1}`), 'Cool-Down'] };
     }
 
-    const TIMELINE = buildFullTimeline();
-    const TOTAL_SESSION_SECONDS = TIMELINE.reduce((acc, s) => acc + s.duration, 0); // must equal 1920s = 32:00
-    if (TOTAL_SESSION_SECONDS !== 1920) console.warn('Timeline is ' + TOTAL_SESSION_SECONDS + 's, expected 1920s (32:00)');
+    // ---- Active plan (rebuilt by applyPlan() whenever the setup changes) ----------------------------------
+    let PLAN = generateWorkoutPlan(workoutPrefs);
+    let TIMELINE = PLAN.steps;
+    let TOTAL_SESSION_SECONDS = PLAN.total;
+    let SEGS = PLAN.segs;
+    const segOf = s => s.seg;
 
     // =========================================================================
     // 2. SVG ATHLETE RIG: 12-parameter joint poses (A2), per-round variants (@1/@2/@3), mirrored via flip
@@ -869,7 +1006,7 @@ body::before{display:none}
     let currentBellWeight = '♥';
     let animT0 = performance.now();
 
-    const { setAnim, renderAnimFrame, animDuration } = (() => {
+    const { setAnim, renderAnimFrame, animDuration, animKeys, A2, poseAt, drawFig } = (() => {
     const p = (...a) => { while (a.length < 12) a.push(0); return a; };
         const OH = [172,178], LEG0 = [0,0,-3,0];
         const A2 = {
@@ -896,8 +1033,8 @@ body::before{display:none}
         const sn = a => Math.sin(a * RAD), cs = a => Math.cos(a * RAD);
         const SKIN = '#F6C7A3', HAIR = '#3B1F2B', LEG = '#4B2166', LEGB = '#38174F', TOP = '#FFF6FA';
 
-        function poseAt(cfg, t) {
-          const ph = (t % cfg.d) / cfg.d, k = cfg.k; let i = 0;
+        function poseAt(cfg, t, dur) {
+          const d = dur || cfg.d, ph = (t % d) / d, k = cfg.k; let i = 0;
           while (i < k.length - 2 && ph >= k[i + 1][0]) i++;
           const [t0, a] = k[i], [t1, b] = k[i + 1];
           let u = Math.min(1, Math.max(0, (ph - t0) / ((t1 - t0) || 1)));
@@ -987,25 +1124,58 @@ body::before{display:none}
     const OM = {d:3.6,bell:'f',a:'h',k:[[0,p(0,0,0,0,10,-5,0,0,-3,0)],[.25,p(10,0,0,0,10,-5,0,0,-3,0)],[.5,p(0,0,0,0,10,-5,0,0,-3,0)],[.75,p(0,0,0,0,10,-5,0,0,90,0)],[1,p(0,0,0,0,10,-5,0,0,-3,0)]]};
     A2['oblique_march@1'] = OM;
     A2['oblique_march@2'] = Object.assign({}, OM, {flip:1});
-    let _ld = 0;
-    function setAnim(type, w) {
-      const _st = TIMELINE[currentIndex], _k = (type || 'rest_breathe');
-      currentAnimType = (_st && _st.round && A2[_k + '@' + _st.round]) ? _k + '@' + _st.round : _k;
-      currentBellWeight = w || '♥'; curW = currentBellWeight;
-      _ld = 0; renderAnimFrame(0);
+    // ---- v6: level-based exercise aliases (all reuse the same 12-parameter rig) -------------------------
+    // Pose vector: [tr, hd, ua, fa, ub, fb, th, sh, tb, sb, sp, bf]; "near" = right side, "far" = left side
+    // when facing right. flip:1 mirrors the figure so near becomes left. A config may carry:
+    //   leg:[th,sh,tb,sb]  fixed lead-foot stagger applied to every frame (single-arm press)
+    //   box:[x,w,h]        prop (bench / chair)
+    const GOB = [8, 70], STAND = p(2, 0, ...GOB, ...GOB, 0, 0, -3, 0);
+    const LUNGE = p(8, 0, ...GOB, ...GOB, 55, -30, -25, -58);       // near (right) foot forward, both feet on the floor
+    const LUNGE_L = p(8, 0, ...GOB, ...GOB, -25, -58, 55, -30);     // far (left) foot forward
+    const DL0 = p(5, 0, ...LOW, ...LOW, 0, 0, -3, 0), DL1 = p(68, -10, 4, 2, 4, 2, 24, -14, 24, -14);
+    A2.deadlift_sym = { d: 4.4, bell: 'both', a: 'f', k: [[0, DL0], [.5, DL1], [.65, DL1], [1, DL0]] };
+    A2.goblet_box_squat = Object.assign({}, A2.goblet_squat, { box: [54, 44, 40] });
+    A2.split_squat_floor = { d: 4.5, bell: 'both', a: 'f', k: [[0, p(4, 0, ...GOB, ...GOB, 25, -8, -22, -14)], [.55, LUNGE], [.72, LUNGE], [1, p(4, 0, ...GOB, ...GOB, 25, -8, -22, -14)]] };
+    A2.reverse_lunge = { d: 4.2, bell: 'both', a: 'f', k: [[0, STAND], [.4, LUNGE], [.62, LUNGE], [1, STAND]] };
+    const ALT = d => ({ d, bell: 'both', a: 'h', k: [[0, STAND], [.2, LUNGE], [.4, STAND], [.6, LUNGE_L], [.8, STAND], [1, STAND]] });
+    A2['split_squat_floor@3'] = ALT(5.2);
+    A2['reverse_lunge@3'] = ALT(5.2);
+    A2.row_sym = { d: 3.6, bell: 'both', a: 'f', k: [[0, p(70, -5, 0, 0, 0, 0, 22, -14, 22, -14)], [.4, p(70, -5, -70, -10, -70, -10, 22, -14, 22, -14)], [.55, p(70, -5, -70, -10, -70, -10, 22, -14, 22, -14)], [1, p(70, -5, 0, 0, 0, 0, 22, -14, 22, -14)]] };
+    A2.row_supported = Object.assign({}, A2.three_point_row, { box: null, k: [[0, p(75, -5, -30, -30, 0, 0, 25, -20, -20, -35)], [.4, p(75, -5, -30, -30, -70, -10, 25, -20, -20, -35)], [.55, p(75, -5, -30, -30, -70, -10, 25, -20, -20, -35)], [1, p(75, -5, -30, -30, 0, 0, 25, -20, -20, -35)]] });
+    A2['row_supported@3'] = A2['three_point_row@3'];
+    A2['shoulder_press@1'] = Object.assign({}, A2.shoulder_press, { leg: [-20, 0, 22, -6] });   // right arm presses, left foot forward
+    A2['shoulder_press@2'] = Object.assign({}, A2.shoulder_press, { leg: [-20, 0, 22, -6], flip: 1 });
+    const BR0 = p(-106, 5, 30, 175, 30, 175, 125, 20, 125, 20), BR1 = p(-106, 5, 180, 180, 180, 180, 125, 20, 125, 20);
+    A2.bridge_press = { d: 4.2, bell: 'both', mat: 1, a: 'h', k: [[0, BR0], [.35, BR1], [.5, BR1], [1, BR0]] };
+    const FP0 = p(-90, 0, 30, 175, 30, 175, 90, 90, 90, 90), FP1 = p(-90, 0, 180, 180, 180, 180, 90, 90, 90, 90);
+    A2.floor_press = { d: 4.2, bell: 'both', mat: 1, a: 'h', k: [[0, FP0], [.35, FP1], [.5, FP1], [1, FP0]] };
+
+    // ---- state: flip / duration overrides come from the active step (stance-to-flip guarantee) ----------
+    let _ld = 0, _flipOv = null, _durOv = 0;
+    function setAnim(type, w, opts) {
+        opts = opts || {};
+        const _st = TIMELINE[currentIndex], _k = (type || 'rest_breathe');
+        currentAnimType = (_st && _st.round && A2[_k + '@' + _st.round]) ? _k + '@' + _st.round : (A2[_k] ? _k : 'rest_breathe');
+        _flipOv = (opts.flip === undefined || opts.flip === null) ? null : !!opts.flip;
+        _durOv = opts.dur || 0;
+        currentBellWeight = w || '♥'; curW = currentBellWeight;
+        _ld = 0; renderAnimFrame(0);
     }
     function renderAnimFrame(now) {
-      const fig = document.getElementById('fig'); if (!fig) return;
-      if (now && now - _ld < 28) return; _ld = now;
-      const cfg = A2[currentAnimType] || A2.rest_breathe, tt = Math.max(0, (now - animT0) / 1000);
-      _fl = !!cfg.flip;
-      const g = drawFig(cfg, poseAt(cfg, tt % cfg.d), tt);
-      fig.innerHTML = _fl ? '<g transform="translate(240 0) scale(-1 1)">' + g + '</g>' : g;
+        const fig = document.getElementById('fig'); if (!fig) return;
+        if (now && now - _ld < 28) return; _ld = now;
+        const cfg = A2[currentAnimType] || A2.rest_breathe, tt = Math.max(0, (now - animT0) / 1000), d = _durOv || cfg.d;
+        _fl = _flipOv !== null ? _flipOv : !!cfg.flip;
+        const pose = poseAt(cfg, tt % d, d);
+        if (cfg.leg) pose.splice(6, 4, ...cfg.leg);
+        const g = drawFig(cfg, pose, tt);
+        fig.innerHTML = _fl ? '<g transform="translate(240 0) scale(-1 1)">' + g + '</g>' : g;
     }
-
-    const animDuration = type => (A2[type] || A2.rest_breathe).d;
-    return { setAnim, renderAnimFrame, animDuration };
+    const animDuration = (type, dur) => dur || (A2[type] || A2.rest_breathe).d;
+    const animKeys = () => Object.keys(A2);
+    return { setAnim, renderAnimFrame, animDuration, animKeys, A2, poseAt, drawFig };
     })();
+
 
     function animLoop(now) {
       if (isRunning) renderAnimFrame(now);
@@ -1193,7 +1363,7 @@ body::before{display:none}
         if (_busy()) return;
         interrupt = false;
       } else if (interrupt && items.length > 1) {   // fit instructions inside the time before the preview / countdown
-        const budget = remainingSec - (st.type === 'rest' ? (st.duration > 20 ? 11 : 4) : 21);
+        const budget = remainingSec - (st.type === 'rest' ? (st.duration > 20 ? 11 : 4) : (st.duration >= 30 ? 21 : 11));
         if (budget > 4) {
           let acc = 0; const keep = [];
           for (const it of items) { const e = _est(it); if (keep.length >= 2 && acc + e > budget) break; keep.push(it); acc += e; }
@@ -1298,7 +1468,7 @@ body::before{display:none}
       [150, 600, 1500].forEach(ms => setTimeout(() => { if (isRunning) updateMusicDucking(); }, ms));
       if (!musicTimerId) {
         scheduleMusicBeat();
-        musicTimerId = setInterval(scheduleMusicBeat, (60 / 88 / 2) * 1000);
+        musicTimerId = setInterval(scheduleMusicBeat, 400);   // scheduleMusicBeat() looks ahead 0.9s
       }
     }
 
@@ -1451,7 +1621,11 @@ body::before{display:none}
       $('exerciseTitle').textContent = step.title;
       $('setVariationLabel').textContent = step.setLabel;
       $('tempoText').textContent = step.tempo;
-      $('tempoPill').style.setProperty('--td', `${animDuration(step.anim)}s`);
+      $('tempoPill').style.setProperty('--td', `${animDuration(step.anim, step.animD)}s`);
+      // Explicit lead-foot / working-side badge on unilateral moves
+      const sp = $('stancePill');
+      sp.classList.toggle('hidden', !step.stance);
+      if (step.stance) $('stancePillText').textContent = step.stance;
       // Form cue: one bullet per sentence
       const sentences = (step.cue || '').match(/[^.!?]+[.!?]*/g) || [step.cue || ''];
       $('formCueText').innerHTML = sentences.map(s => s.trim()).filter(Boolean).map(s => `<span class="cs">${s}</span>`).join('');
@@ -1460,7 +1634,7 @@ body::before{display:none}
       ['exerciseTitle', 'setVariationLabel', 'svgStage'].forEach(id => { const e = $(id); e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); });
       const m = (step.bell || '').match(/(\d+)\s*KG/i);
       animT0 = performance.now();
-      setAnim(step.anim, m ? m[1] : '♥');
+      setAnim(step.anim, m ? m[1] : '♥', { flip: step.flip, dur: step.animD });
       const si = segOf(step);
       [...$('journey').children].forEach((c, i) => c.className = 'jc' + (i < si ? ' done' : i === si ? ' on' : ''));
       updateTimerVisuals();
@@ -1493,7 +1667,7 @@ body::before{display:none}
         remainingSec--;
 
         // 20s remaining: Up Next preview (finishes cleanly before the 10-to-1 countdown)
-        if (remainingSec === 20 && step.type !== 'rest' && nextStepObj) {
+        if (remainingSec === 20 && step.type !== 'rest' && step.duration >= 30 && nextStepObj) {
           const cleanNext = nextStepObj.title.replace(/^\d+\.\s*/, '');
           const upNextSpeak = nextStepObj.type === 'rest'
             ? (nextStepObj.seg !== undefined ? 'Next, a quick reset.' : 'Almost time for your breather.')
@@ -1514,24 +1688,14 @@ body::before{display:none}
           triggerHaptic(remainingSec === 1 ? [25, 40, 25] : 15);
         }
 
-        // Halfway / custom side-switch chimes + voice cues during cool-down
-        if (step.halfwayChime && remainingSec === step.halfwayChime) {
+        // Side-switch chimes (hip flexor stretch, thread-the-needle): label + spoken cue per chime
+        (step.chimes || []).forEach(c => {
+          if (remainingSec !== c.at) return;
           playSoundCue('switch');
           triggerHaptic([30, 50, 30]);
-          document.getElementById('setVariationLabel').textContent = 'SWITCH SIDES NOW! • Left Side';
-          speakCoach('Switch legs now and open your left hip flexor.', { rate: 0.98 });
-        }
-        if (step.customChimes && step.customChimes.includes(remainingSec)) {
-          playSoundCue('switch');
-          triggerHaptic([30, 50, 30]);
-          if (remainingSec === 40) {
-            document.getElementById('setVariationLabel').textContent = 'SWITCH! • Thread Right Arm (20s)';
-            speakCoach('Now slide your right arm underneath your torso, resting your shoulder and ear on the mat.', { rate: 0.97 });
-          } else if (remainingSec === 20) {
-            document.getElementById('setVariationLabel').textContent = 'SWITCH! • Thread Left Arm (20s)';
-            speakCoach('Switch sides! Thread your left arm underneath and breathe slowly into your upper back.', { rate: 0.97 });
-          }
-        }
+          document.getElementById('setVariationLabel').textContent = c.label;
+          speakCoach(c.say, { rate: 0.97 });
+        });
 
         updateTimerVisuals();
       } else {
@@ -1554,7 +1718,10 @@ body::before{display:none}
 
     function speakCurrentStepStart() {
       const step = TIMELINE[currentIndex];
-      if (step && step.voiceStart) speakCoach(step.voiceStart, { rate: 0.97 });
+      if (!step || !step.voiceStart) return;
+      // Voice prefix: "Right foot forward. Staggered Deadlift..." so audio matches the stance badge every round
+      const pre = !step.hasCustomSay && step.type === 'work' && step.stance && /RIGHT|LEFT/.test(step.stance) ? stanceNice(step.stance) + '. ' : '';
+      speakCoach(pre + step.voiceStart, { rate: 0.97 });
     }
 
     function advanceToNextStep() {
@@ -1576,7 +1743,7 @@ body::before{display:none}
         triggerHaptic([40, 60, 40, 60, 80]);
         updateTimerVisuals();
         recordCompletedWorkout();
-        speakCoach('Workout complete! Amazing job finishing the entire thirty-two minute pink kettlebell session.', { rate: 0.96 });
+        speakCoach('Workout complete! Amazing job finishing your entire pink kettlebell session.', { rate: 0.96 });
         openCompletionSummary();
       }
     }
@@ -1725,7 +1892,7 @@ body::before{display:none}
         if (currentIndex > 0 || remainingSec < TIMELINE[currentIndex].duration) {
           localStorage.setItem(SESSION_KEY, JSON.stringify({
             i: currentIndex, r: remainingSec, d: [...completedSteps],
-            day: selectedDayIdx, tm: selectedTimeStr, t: Date.now(), n: TIMELINE.length
+            day: selectedDayIdx, tm: selectedTimeStr, t: Date.now(), n: TIMELINE.length, pf: workoutPrefs
           }));
         }
       } catch (e) {}
@@ -1739,6 +1906,10 @@ body::before{display:none}
       try {
         const q = JSON.parse(localStorage.getItem(SESSION_KEY) || 'null');
         if (!q) return;
+        if (q.pf) {   // rebuild the exact plan this session was started with
+          workoutPrefs = sanitizePrefs(q.pf); saveWorkoutPrefs();
+          PLAN = generateWorkoutPlan(workoutPrefs); TIMELINE = PLAN.steps; TOTAL_SESSION_SECONDS = PLAN.total; SEGS = PLAN.segs;
+        }
         const fresh = q.n === TIMELINE.length && Date.now() - q.t < 3 * 3600e3 && q.i >= 0 && q.i < TIMELINE.length;
         if (!fresh) { clearSession(); return; }
         currentIndex = q.i;
@@ -1755,11 +1926,12 @@ body::before{display:none}
     window.addEventListener('pagehide', saveSession);
 
     // =========================================================================
-    // 6. WEEKLY PROGRESS LOGGER (MON–SUN CHECK-IN, WEEKLY SUMMARY & SHARE)
+    // 6. SETUP CONTROLS, WEEKLY CHECK-IN & PERSISTENT HISTORY LOG (kbp_history_v3)
     // =========================================================================
     const DAYS_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
     const DAYS_FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
-    const WEEKLY_STORE_KEY = 'kbp_weekly_log_v2';
+    const WEEKLY_STORE_KEY = 'kbp_weekly_log_v2';   // legacy (read once for migration)
+    const HISTORY_KEY = 'kbp_history_v3';
 
     function getISOWeekKey(d = new Date()) {
       const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
@@ -1769,15 +1941,20 @@ body::before{display:none}
       const weekNo = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
       return `${date.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
     }
-
-    function getTodayMonSunIndex() {
-      return (new Date().getDay() + 6) % 7; // Mon=0 ... Sun=6
+    // Monday (as UTC ms) of an ISO week key such as "2026-W50"
+    function isoWeekMondayUTC(weekKey) {
+      const m = /^(\d{4})-W(\d{2})$/.exec(weekKey || '');
+      if (!m) return NaN;
+      const jan4 = new Date(Date.UTC(+m[1], 0, 4)), jan4Dow = jan4.getUTCDay() || 7;
+      return Date.UTC(+m[1], 0, 4 - (jan4Dow - 1) + (+m[2] - 1) * 7);
     }
-
-    function getCurrentHHMM() {
-      const now = new Date();
-      return `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+    function dateISOFor(weekKey, dayIdx) {
+      const ms = isoWeekMondayUTC(weekKey) + dayIdx * 86400000;
+      return isNaN(ms) ? '' : new Date(ms).toISOString().slice(0, 10);
     }
+    const weekIndexOf = weekKey => Math.round(isoWeekMondayUTC(weekKey) / (7 * 86400000));
+    const getTodayMonSunIndex = () => (new Date().getDay() + 6) % 7;   // Mon=0 ... Sun=6
+    const getCurrentHHMM = () => { const n = new Date(); return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`; };
 
     function format12Hour(hhmm) {
       if (!hhmm || !hhmm.includes(':')) return hhmm || 'Completed';
@@ -1787,47 +1964,66 @@ body::before{display:none}
       h = h % 12 || 12;
       return `${h}:${mStr} ${ampm}`;
     }
+    const bellsText = b => { const a = (b || []).map(Number); return !a.length ? '' : a.length === 1 ? `${a[0]} kg` : `${a.slice(0, -1).join(', ')} & ${a[a.length - 1]} kg`; };
 
     let selectedDayIdx = getTodayMonSunIndex();
     let selectedTimeStr = getCurrentHHMM();
+    let lastSessionId = null;
 
-    function loadWeeklyData() {
-      const weekKey = getISOWeekKey();
+    // ---- history store (append-only) ----------------------------------------------------------------------
+    function migrateWeeklyToHistory() {
+      const hist = { version: 3, sessions: [] };
       try {
-        const raw = JSON.parse(localStorage.getItem(WEEKLY_STORE_KEY));
-        if (raw && raw.weekKey === weekKey && raw.days) {
-          return raw;
+        const old = JSON.parse(localStorage.getItem(WEEKLY_STORE_KEY));
+        if (old && old.weekKey && old.days) {
+          Object.keys(old.days).map(Number).sort((a, b) => a - b).forEach(i => {
+            const r = old.days[i];
+            hist.sessions.push({
+              id: `mig-${old.weekKey}-${i}`, dateISO: dateISOFor(old.weekKey, i), weekKey: old.weekKey, dayIdx: i,
+              time: r.time || 'Completed', level: 'Hard', timing: 'Extended 35', actualSec: r.durationSec || 1920, plannedSec: r.durationSec || 1920,
+              finishedEarly: false, bells: [6, 8], rating: r.rating || 0, migrated: true
+            });
+          });
+          if (hist.sessions.length) { try { localStorage.setItem(HISTORY_KEY, JSON.stringify(hist)); } catch (e) {} }
         }
       } catch (e) {}
-      return { weekKey, days: {} };
+      return hist;
     }
-
-    function saveWeeklyData(data) {
-      try { localStorage.setItem(WEEKLY_STORE_KEY, JSON.stringify(data)); } catch (e) {}
+    function loadHistory() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HISTORY_KEY));
+        if (raw && Array.isArray(raw.sessions)) return raw;
+      } catch (e) {}
+      return localStorage.getItem(HISTORY_KEY) ? { version: 3, sessions: [] } : migrateWeeklyToHistory();
+    }
+    function saveHistory(h) {
+      try { localStorage.setItem(HISTORY_KEY, JSON.stringify(h)); } catch (e) {}
       updateHeaderWeekBadge();
     }
 
+    // Current ISO week as {weekKey, days:{dayIdx: latest session}}
+    function loadWeeklyData() {
+      const weekKey = getISOWeekKey(), days = {};
+      loadHistory().sessions.filter(s => s.weekKey === weekKey && !s.archivedBoard).forEach(s => {
+        const rec = Object.assign({}, s, { day: DAYS_FULL[s.dayIdx] });
+        if (!days[s.dayIdx] || String(s.id) >= String(days[s.dayIdx].id)) days[s.dayIdx] = rec;
+      });
+      return { weekKey, days };
+    }
+
     function updateHeaderWeekBadge() {
-      const data = loadWeeklyData();
-      const count = Object.keys(data.days).length;
-      const badge = document.getElementById('weekCountBadge');
-      const dayTag = document.getElementById('weekDayTag');
+      const count = Object.keys(loadWeeklyData().days).length;
+      const badge = document.getElementById('weekCountBadge'), dayTag = document.getElementById('weekDayTag');
       if (badge) badge.textContent = `${count}/7`;
       if (dayTag) dayTag.textContent = DAYS_SHORT[selectedDayIdx];
     }
 
     function renderWeekStrip(containerId, interactive = true) {
-      const data = loadWeeklyData();
-      const el = document.getElementById(containerId);
+      const data = loadWeeklyData(), el = document.getElementById(containerId);
       if (!el) return;
       el.innerHTML = DAYS_SHORT.map((d, idx) => {
-        const rec = data.days[idx];
-        const isDone = !!rec;
-        const isSel = idx === selectedDayIdx;
-        return `<button type="button" class="wk-d ${isDone ? 'done' : ''} ${isSel ? 'sel' : ''}" onclick="${interactive ? `handleWeekPillTap(${idx})` : ''}">
-          <span>${d}</span>
-          <i>${isDone ? '✓' : '·'}</i>
-        </button>`;
+        const isDone = !!data.days[idx], isSel = idx === selectedDayIdx;
+        return `<button type="button" class="wk-d ${isDone ? 'done' : ''} ${isSel ? 'sel' : ''}" onclick="${interactive ? `handleWeekPillTap(${idx})` : ''}"><span>${d}</span><i>${isDone ? '✓' : '·'}</i></button>`;
       }).join('');
     }
 
@@ -1835,19 +2031,15 @@ body::before{display:none}
       triggerHaptic(12);
       const data = loadWeeklyData();
       if (selectedDayIdx === idx) {
-        // Tapping the already-selected day toggles retroactive completion
+        // Tapping the already-selected day toggles a retroactive log
+        const hist = loadHistory();
         if (data.days[idx]) {
-          delete data.days[idx];
+          hist.sessions = hist.sessions.filter(s => !(s.weekKey === data.weekKey && s.dayIdx === idx));
         } else {
-          const tVal = document.getElementById('sessionTimeInput').value || selectedTimeStr || getCurrentHHMM();
-          data.days[idx] = {
-            day: DAYS_FULL[idx],
-            time: format12Hour(tVal),
-            durationSec: TOTAL_SESSION_SECONDS,
-            bells: '6 & 8 kg'
-          };
+          const tVal = (document.getElementById('sessionTimeInput') || {}).value || selectedTimeStr || getCurrentHHMM();
+          hist.sessions.push(makeSession({ dayIdx: idx, time: format12Hour(tVal), manual: true }));
         }
-        saveWeeklyData(data);
+        saveHistory(hist);
       } else {
         selectedDayIdx = idx;
       }
@@ -1858,34 +2050,86 @@ body::before{display:none}
       renderWeekStrip('checkInWeekStrip', true);
       updateCheckInLabel();
       renderWeekLog('checkInWeekLog', 'checkInWeekEmpty');
-      const hasDays = Object.keys(loadWeeklyData().days).length > 0;
       const shareBtn = document.getElementById('checkInShareBtn');
-      if (shareBtn) shareBtn.classList.toggle('hidden', !hasDays);
+      if (shareBtn) shareBtn.classList.toggle('hidden', !Object.keys(loadWeeklyData().days).length);
       updateHeaderWeekBadge();
     }
 
-    // Completed-day list (with star ratings), used by the check-in sheet and the Sunday wrap-up
+    const starsText = n => n ? ' • ' + '★'.repeat(n) : '';
+    const durText = s => s.finishedEarly ? `${formatTime(s.actualSec)} Early` : formatTime(s.actualSec);
+    // Completed-day list (with star ratings) for the week sheet and the Sunday wrap-up
     function renderWeekLog(containerId, emptyId) {
       const data = loadWeeklyData();
       const idxs = Object.keys(data.days).map(Number).sort((a, b) => a - b);
       const el = document.getElementById(containerId);
-      if (el) {
-        el.innerHTML = idxs.map(i => {
-          const rec = data.days[i];
-          return `<div class="wk-li"><span>✓ ${rec.day}</span><small>${rec.time} • 32:00 (${rec.bells})${rec.rating ? ' • ' + '★'.repeat(rec.rating) : ''}</small></div>`;
-        }).join('');
-      }
+      if (el) el.innerHTML = idxs.map(i => {
+        const r = data.days[i];
+        return `<div class="wk-li"><span>✓ ${r.day}</span><small>${r.time} • ${durText(r)} (${bellsText(r.bells)})${starsText(r.rating)}</small></div>`;
+      }).join('');
       const empty = emptyId && document.getElementById(emptyId);
       if (empty) empty.classList.toggle('hidden', idxs.length > 0);
     }
 
     function updateCheckInLabel() {
-      const data = loadWeeklyData();
-      const count = Object.keys(data.days).length;
+      const count = Object.keys(loadWeeklyData().days).length;
       const lbl = document.getElementById('checkInWeekLabel');
-      if (lbl) {
-        lbl.textContent = `${DAYS_FULL[selectedDayIdx]} • ${count} of 7 days logged this week`;
-      }
+      if (lbl) lbl.textContent = `${DAYS_FULL[selectedDayIdx]} • ${count} of 7 days logged this week`;
+    }
+
+    // ---- setup controls: Level x Timing x Kettlebells -----------------------------------------------------
+    const sessionInProgress = () => isRunning || !!leadTimer || getElapsedSessionSeconds() > 0;
+
+    function applyPlan() {
+      PLAN = generateWorkoutPlan(workoutPrefs);
+      TIMELINE = PLAN.steps; TOTAL_SESSION_SECONDS = PLAN.total; SEGS = PLAN.segs;
+      currentIndex = 0; remainingSec = TIMELINE[0].duration; pausedAt = 0; completedSteps.clear();
+      syncPlanHeader();
+      renderStep();
+      renderTimelineDrawer();
+    }
+    function syncPlanHeader() {
+      const set = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+      set('totalClock', formatTime(TOTAL_SESSION_SECONDS));
+      set('blueprintTitle', `${formatTime(TOTAL_SESSION_SECONDS)} Workout Blueprint`);
+      set('planTag', `${PLAN.level} • ${PLAN.timing}`);
+      const j = document.getElementById('journey');
+      if (j) j.innerHTML = SEGS.map(s => `<div class="jc">${s}</div>`).join('');
+    }
+
+    function renderSetupControls() {
+      const locked = sessionInProgress(), extended = workoutPrefs.timing === 'Extended 35';
+      const eff = effectiveLevel(workoutPrefs);
+      const $ = id => document.getElementById(id);
+      $('levelSeg').innerHTML = LEVELS.map(l => `<button type="button" class="${eff === l ? 'on' : ''}" ${(locked || extended) ? 'disabled' : ''} onclick="setLevel('${l}')">${l}</button>`).join('');
+      $('levelNote').textContent = extended ? 'Extended 35 always runs the full Hard routine.' : ({ Beginner: 'Foundational patterns: hinge, box squat, two-hand moves.', Medium: 'Standard kettlebell staples with single-arm work.', Hard: 'Flagship routine: Bulgarian lunges, 3-point rows, hollow presses.' })[eff];
+      $('timingSeg').innerHTML = TIMINGS.map(t => `<button type="button" class="${workoutPrefs.timing === t ? 'on' : ''}" ${locked ? 'disabled' : ''} onclick="setTiming('${t}')">${t}</button>`).join('');
+      const P = TIMING_PRESETS[workoutPrefs.timing];
+      $('timingNote').textContent = `${formatTime(P.total)} total • ${P.rounds} rounds • ${P.work}s work / ${P.rest}s rest`;
+      $('bellChips').innerHTML = WEIGHT_CHOICES.map(w => `<button type="button" class="${workoutPrefs.bells.includes(w) ? 'on' : ''}" ${locked ? 'disabled' : ''} onclick="toggleWeight(${w})">${w} kg</button>`).join('');
+      const b = assignBells(workoutPrefs.bells);
+      $('bellNote').textContent = workoutPrefs.bells.length === 1 ? `One bell (${b.light} kg) for every move, so no bell swaps.` : `Light ${b.light} kg • Mid ${b.mid} kg • Heavy ${b.heavy} kg`;
+      $('setupLock').classList.toggle('hidden', !locked);
+    }
+    function setLevel(l) { if (sessionInProgress() || !LEVELS.includes(l)) return; triggerHaptic(10); workoutPrefs.level = l; saveWorkoutPrefs(); applyPlan(); renderSetupControls(); }
+    function setTiming(t) { if (sessionInProgress() || !TIMING_PRESETS[t]) return; triggerHaptic(10); workoutPrefs.timing = t; saveWorkoutPrefs(); applyPlan(); renderSetupControls(); }
+    function toggleWeight(w) {
+      if (sessionInProgress()) return;
+      const sel = workoutPrefs.bells.slice(), i = sel.indexOf(w);
+      if (i >= 0) { if (sel.length === 1) { showToast('Keep at least 1 kettlebell'); return; } sel.splice(i, 1); }
+      else { if (sel.length >= 3) { showToast('Choose up to 3 kettlebells'); return; } sel.push(w); }
+      triggerHaptic(10);
+      workoutPrefs.bells = sel.sort((a, z) => a - z); saveWorkoutPrefs(); applyPlan(); renderSetupControls();
+    }
+    function resetFromSetup() { resetWorkout(); renderSetupControls(); }
+
+    // ---- check-in sheet: tabs -------------------------------------------------------------------------------
+    function switchCheckInTab(tab) {
+      const hist = tab === 'history';
+      document.getElementById('paneSetup').classList.toggle('hidden', hist);
+      document.getElementById('paneHistory').classList.toggle('hidden', !hist);
+      document.getElementById('tabSetup').classList.toggle('on', !hist);
+      document.getElementById('tabHistory').classList.toggle('on', hist);
+      if (hist) renderHistoryPane();
     }
 
     // allowSummary=true means the person tapped the header pill; the automatic launch prompt is
@@ -1895,6 +2139,8 @@ body::before{display:none}
       selectedTimeStr = getCurrentHHMM();
       const timeInput = document.getElementById('sessionTimeInput');
       if (timeInput) timeInput.value = selectedTimeStr;
+      switchCheckInTab('setup');
+      renderSetupControls();
       refreshCheckInWeek();
       openModal('checkInModal');
     }
@@ -1903,64 +2149,80 @@ body::before{display:none}
       triggerHaptic(16);
       initAudio();
       const timeInput = document.getElementById('sessionTimeInput');
-      if (timeInput && timeInput.value) {
-        selectedTimeStr = timeInput.value;
-      }
+      if (timeInput && timeInput.value) selectedTimeStr = timeInput.value;
       updateHeaderWeekBadge();
       closeModal('checkInModal');
     }
 
-    function recordCompletedWorkout() {
-      const data = loadWeeklyData();
+    // ---- recording sessions ---------------------------------------------------------------------------------
+    function makeSession(o) {
+      const weekKey = getISOWeekKey(), dayIdx = o.dayIdx !== undefined ? o.dayIdx : selectedDayIdx;
+      const actual = o.actualSec || TOTAL_SESSION_SECONDS;
+      const s = Object.assign({
+        id: String(Date.now() + Math.floor(Math.random() * 1000)), dateISO: dateISOFor(weekKey, dayIdx), weekKey, dayIdx,
+        time: format12Hour(o.timeRaw || selectedTimeStr || getCurrentHHMM()),
+        level: PLAN.level, timing: PLAN.timing, actualSec: actual, plannedSec: TOTAL_SESSION_SECONDS,
+        finishedEarly: false, bells: PLAN.bells.slice(), rating: 0, moves: PLAN.rounds * 9
+      }, o, { actualSec: actual });
+      delete s.timeRaw;
+      return s;
+    }
+    function recordCompletedWorkout(opts = {}) {
       const timeInput = document.getElementById('sessionTimeInput');
-      const rawTime = (timeInput && timeInput.value) || selectedTimeStr || getCurrentHHMM();
-      data.days[selectedDayIdx] = {
-        day: DAYS_FULL[selectedDayIdx],
-        time: format12Hour(rawTime),
-        durationSec: TOTAL_SESSION_SECONDS,
-        bells: '6 & 8 kg'
-      };
-      saveWeeklyData(data);
+      const s = makeSession({
+        timeRaw: (timeInput && timeInput.value) || selectedTimeStr,
+        finishedEarly: !!opts.finishedEarly, actualSec: opts.actualSec,
+        moves: opts.finishedEarly ? TIMELINE.filter((x, i) => x.type === 'work' && i < currentIndex).length : PLAN.rounds * 9
+      });
+      const hist = loadHistory();
+      hist.sessions.push(s);
+      saveHistory(hist);
+      lastSessionId = s.id;
       clearSession();
+      return s;
     }
 
-    function openCompletionSummary() {
+    function weekSessions() { const wk = getISOWeekKey(); return loadHistory().sessions.filter(s => s.weekKey === wk && !s.archivedBoard); }
+
+    function openCompletionSummary(opts = {}) {
       const data = loadWeeklyData();
-      const completedIndices = Object.keys(data.days).map(Number).sort((a, b) => a - b);
-      const count = completedIndices.length;
+      const count = Object.keys(data.days).length;
       const isSundayWrapUp = selectedDayIdx === 6 || !!data.days[6];
-
+      const last = loadHistory().sessions.find(s => s.id === lastSessionId) || {};
+      const early = !!opts.early;
+      const $ = id => document.getElementById(id);
       renderWeekStrip('completeWeekStrip', false);
+      const wk = weekSessions();
+      const totalMins = Math.round(wk.reduce((a, s) => a + (s.actualSec || 0), 0) / 60);
+      const totalSets = wk.reduce((a, s) => a + (s.moves !== undefined ? s.moves : 27), 0);
+      const planLine = `${PLAN.level} • ${PLAN.timing}`;
+      const bellsHtml = bellsText(PLAN.bells).replace('&', '&amp;');
 
-      const totalMins = Math.round((count * TOTAL_SESSION_SECONDS) / 60);
-      const totalSets = count * 27; // 9 moves * 3 rounds = 27 sets per session
-
-      if (isSundayWrapUp) {
-        document.getElementById('completeIcon').textContent = '🏆';
-        document.getElementById('completeTitle').textContent = 'Sunday Weekly Wrap-Up!';
-        document.getElementById('completeSubtitle').innerHTML = `Incredible consistency! You completed <b>${count} of 7 days</b> this week with your 6 kg &amp; 8 kg pink kettlebells.`;
-        document.getElementById('completeStats').innerHTML = `
-          <div>${count} / 7<small>Days Active</small></div>
-          <div>${totalMins}m<small>Weekly Time</small></div>
-          <div>${totalSets} Sets<small>Completed</small></div>`;
+      if (early) {
+        $('completeIcon').textContent = '🌸';
+        $('completeTitle').textContent = 'Session Ended Early • Logged';
+        $('completeSubtitle').innerHTML = `Logged <b>${formatTime(last.actualSec || 0)}</b> of ${formatTime(TOTAL_SESSION_SECONDS)} (${planLine}). Every minute counts. ${DAYS_FULL[selectedDayIdx]} is on your board.`;
+        $('completeStats').innerHTML = `<div>${formatTime(last.actualSec || 0)}<small>Actual Time</small></div><div>${last.moves || 0} Moves<small>${planLine}</small></div><div>${bellsHtml}<small>Pink Bells</small></div>`;
+        $('sundaySummaryArea').classList.add('hidden');
+      } else if (isSundayWrapUp) {
+        $('completeIcon').textContent = '🏆';
+        $('completeTitle').textContent = 'Sunday Weekly Wrap-Up!';
+        $('completeSubtitle').innerHTML = `Incredible consistency! You completed <b>${count} of 7 days</b> this week with your ${bellsHtml} pink kettlebells.`;
+        $('completeStats').innerHTML = `<div>${count} / 7<small>Days Active</small></div><div>${totalMins}m<small>Weekly Time</small></div><div>${totalSets} Sets<small>Completed</small></div>`;
         renderWeekLog('sundayLogList');
-        document.getElementById('sundaySummaryArea').classList.remove('hidden');
+        $('sundaySummaryArea').classList.remove('hidden');
       } else {
-        document.getElementById('completeIcon').textContent = '✨';
-        document.getElementById('completeTitle').textContent = `${DAYS_FULL[selectedDayIdx]} Logged!`;
-        document.getElementById('completeSubtitle').innerHTML = `Marked <b>${DAYS_FULL[selectedDayIdx]} (${format12Hour(selectedTimeStr)})</b> complete! You’ve logged <b>${count} of 7 days</b> so far this week.`;
-        document.getElementById('completeStats').innerHTML = `
-          <div>32:00<small>Session Time</small></div>
-          <div>${count} / 7<small>Week Progress</small></div>
-          <div>6 &amp; 8 kg<small>Pink Bells</small></div>`;
-        document.getElementById('sundaySummaryArea').classList.add('hidden');
+        $('completeIcon').textContent = '✨';
+        $('completeTitle').textContent = `${DAYS_FULL[selectedDayIdx]} Logged!`;
+        $('completeSubtitle').innerHTML = `You finished the full <b>${formatTime(TOTAL_SESSION_SECONDS)} ${planLine}</b> session. Marked <b>${DAYS_FULL[selectedDayIdx]} (${format12Hour(selectedTimeStr)})</b> complete: <b>${count} of 7 days</b> so far this week.`;
+        $('completeStats').innerHTML = `<div>${formatTime(TOTAL_SESSION_SECONDS)}<small>Session Time</small></div><div>${count} / 7<small>Week Progress</small></div><div>${bellsHtml}<small>Pink Bells</small></div>`;
+        $('sundaySummaryArea').classList.add('hidden');
       }
-
       renderRatingBar();
       openModal('completeModal');
     }
 
-    // "How did it feel?" 1-5 star rating for the day just logged
+    // "How did it feel?" 1-5 star rating for the session just logged
     function renderRatingBar() {
       const stats = document.getElementById('completeStats');
       if (!stats) return;
@@ -1969,13 +2231,13 @@ body::before{display:none}
       const row = document.createElement('div');
       row.id = 'rateRow';
       row.className = 'rate';
-      const cur = (loadWeeklyData().days[selectedDayIdx] || {}).rating || 0;
+      const cur = (loadHistory().sessions.find(s => s.id === lastSessionId) || {}).rating || 0;
       row.innerHTML = '<span>How did it feel?</span>' + [1, 2, 3, 4, 5].map(n => `<button data-n="${n}" class="${n <= cur ? 'on' : ''}" aria-label="${n} stars">★</button>`).join('');
       row.addEventListener('click', e => {
         const b = e.target.closest('button');
         if (!b) return;
-        const n = +b.dataset.n, d = loadWeeklyData();
-        if (d.days[selectedDayIdx]) { d.days[selectedDayIdx].rating = n; saveWeeklyData(d); }
+        const n = +b.dataset.n, h = loadHistory(), s = h.sessions.find(x => x.id === lastSessionId);
+        if (s) { s.rating = n; saveHistory(h); }
         row.querySelectorAll('button').forEach((x, i) => x.classList.toggle('on', i < n));
         renderWeekLog('sundayLogList');
         triggerHaptic(12);
@@ -1983,47 +2245,131 @@ body::before{display:none}
       stats.insertAdjacentElement('afterend', row);
     }
 
+    // ---- Finish Early ---------------------------------------------------------------------------------------
+    function updateFinishEarlyBtn() {
+      const b = document.getElementById('finishEarlyBtn');
+      if (b) b.disabled = getElapsedSessionSeconds() < 60;
+    }
+    function finishWorkoutEarly() {
+      const el = getElapsedSessionSeconds();
+      if (el < 60) { showToast('Train at least 1:00 before finishing early'); return; }
+      if (!confirm(`Finish workout now and log ${formatTime(el)} to your history?`)) return;
+      stopLeadIn();
+      isRunning = false;
+      clearInterval(timerInterval); timerInterval = null;
+      stopChillMusic(); stopVoice(); releaseWakeLock();
+      updateTimerVisuals();
+      closeModal('timelineModal');
+      recordCompletedWorkout({ finishedEarly: true, actualSec: el });
+      playSoundCue('complete');
+      openCompletionSummary({ early: true });
+    }
+
+    // ---- sharing ----------------------------------------------------------------------------------------------
     function shareWeeklySummary() {
       triggerHaptic(14);
-      const data = loadWeeklyData();
-      const completedIndices = Object.keys(data.days).map(Number).sort((a, b) => a - b);
-      const count = completedIndices.length;
-      const totalMins = Math.round((count * TOTAL_SESSION_SECONDS) / 60);
+      const data = loadWeeklyData(), wk = weekSessions();
+      const idxs = Object.keys(data.days).map(Number).sort((a, b) => a - b);
+      const totalMins = Math.round(wk.reduce((a, s) => a + (s.actualSec || 0), 0) / 60);
       const lines = [
         `🩷 KettlebellPink Weekly Summary (${data.weekKey})`,
-        `• Days Completed: ${count}/7`,
-        `• Total Training Time: ${totalMins} mins (${count * 27} sets)`,
-        ...completedIndices.map(i => `  ✓ ${data.days[i].day} at ${data.days[i].time} (32:00)${data.days[i].rating ? ' ' + '★'.repeat(data.days[i].rating) : ''}`)
+        `• Days Completed: ${idxs.length}/7`,
+        `• Total Training Time: ${totalMins} mins`,
+        ...idxs.map(i => { const r = data.days[i]; return `  ✓ ${r.day} at ${r.time} • ${r.level} ${r.timing} (${durText(r)}, ${bellsText(r.bells)})${r.rating ? ' ' + '★'.repeat(r.rating) : ''}`; })
       ];
-      const text = lines.join('\n');
-      if (navigator.share) {
-        navigator.share({ title: 'KettlebellPink Weekly Summary', text }).catch(() => {});
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); } catch (e) {}
-        document.body.removeChild(ta);
-        showToast('Weekly summary copied — paste it anywhere');
-      }
+      copyOrShare('KettlebellPink Weekly Summary', lines.join('\n'), 'Weekly summary copied — paste it anywhere');
+    }
+    function copyOrShare(title, text, toastMsg) {
+      if (navigator.share) { navigator.share({ title, text }).catch(() => {}); return; }
+      const ta = document.createElement('textarea');
+      ta.value = text; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(toastMsg);
     }
 
     function resetCurrentWeek() {
       triggerHaptic(16);
-      saveWeeklyData({ weekKey: getISOWeekKey(), days: {} });
+      const wk = getISOWeekKey(), hist = loadHistory();
+      // The history log is append-only: starting a fresh week hides this week's board but keeps the sessions.
+      hist.sessions.forEach(s => { if (s.weekKey === wk) s.archivedBoard = true; });
+      saveHistory(hist);
       renderWeekStrip('completeWeekStrip', false);
-      renderWeekLog('sundayLogList');
       document.getElementById('sundaySummaryArea').classList.add('hidden');
-      document.getElementById('completeSubtitle').innerHTML = 'Fresh week started! Ready whenever you are for your next session.';
+      document.getElementById('completeSubtitle').innerHTML = 'Fresh week board started! Your history is safe in Progress &amp; History.';
+    }
+
+    // ---- Progress & History tab -----------------------------------------------------------------------------
+    function computeStats(sessions) {
+      const weeks = new Set(sessions.map(s => weekIndexOf(s.weekKey)).filter(n => !isNaN(n)));
+      const cur = weekIndexOf(getISOWeekKey());
+      let w = weeks.has(cur) ? cur : (weeks.has(cur - 1) ? cur - 1 : null), streak = 0;
+      while (w !== null && weeks.has(w)) { streak++; w--; }
+      return { workouts: sessions.length, minutes: Math.round(sessions.reduce((a, s) => a + (s.actualSec || 0), 0) / 60), streak };
+    }
+    function renderHistoryPane() {
+      const sessions = loadHistory().sessions.slice().sort((a, b) => (b.dateISO + String(b.id)).localeCompare(a.dateISO + String(a.id)));
+      const st = computeStats(sessions);
+      document.getElementById('histCards').innerHTML =
+        `<div>${st.workouts}<small>Workouts</small></div><div>${st.minutes}<small>Minutes</small></div><div>${st.streak} wk<small>Active Streak</small></div>`;
+      const list = document.getElementById('histList');
+      list.innerHTML = sessions.length ? sessions.map(s => {
+        const d = new Date((s.dateISO || '2000-01-01') + 'T12:00:00');
+        const when = `${DAYS_SHORT[s.dayIdx] || ''} ${d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`;
+        return `<div class="hs-li"><div><b>${when}</b><small>${s.time || ''}</small></div><div><span class="hs-b">${s.level} • ${s.timing}</span><small>${bellsText(s.bells)}</small></div><div class="hs-r"><b>${durText(s)}</b><small class="hs-s">${s.rating ? '★'.repeat(s.rating) : '—'}</small></div></div>`;
+      }).join('') : '<p class="hs-empty">No sessions yet. Finish a workout and it will appear here.</p>';
+    }
+
+    // ---- JSON backup ------------------------------------------------------------------------------------------
+    async function exportHistoryJSON() {
+      triggerHaptic(12);
+      const text = JSON.stringify(loadHistory(), null, 2), name = `kettlebellpink-history-${new Date().toISOString().slice(0, 10)}.json`;
+      try {
+        const file = new File([text], name, { type: 'application/json' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: 'KettlebellPink history' }); return; }
+      } catch (e) { if (e && e.name === 'AbortError') return; }
+      try {
+        const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+        const a = document.createElement('a');
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 4000);
+        showToast('History exported');
+      } catch (e) { copyOrShare('KettlebellPink history', text, 'History copied as JSON text'); }
+    }
+    function importHistoryJSON(input) {
+      const f = input.files && input.files[0];
+      input.value = '';
+      if (!f) return;
+      const rd = new FileReader();
+      rd.onload = () => {
+        try {
+          const inc = JSON.parse(rd.result);
+          const arr = Array.isArray(inc) ? inc : inc.sessions;
+          if (!Array.isArray(arr)) throw new Error('bad');
+          const hist = loadHistory(), have = new Set(hist.sessions.map(s => String(s.id)));
+          let added = 0;
+          arr.forEach(s => {
+            if (!s || s.id === undefined || !s.dateISO || !s.weekKey) return;
+            if (have.has(String(s.id))) return;
+            hist.sessions.push({
+              id: String(s.id), dateISO: String(s.dateISO), weekKey: String(s.weekKey), dayIdx: Math.min(6, Math.max(0, +s.dayIdx || 0)),
+              time: String(s.time || ''), level: String(s.level || 'Hard'), timing: String(s.timing || ''), actualSec: +s.actualSec || 0, plannedSec: +s.plannedSec || 0,
+              finishedEarly: !!s.finishedEarly, bells: Array.isArray(s.bells) ? s.bells.map(Number).filter(Boolean) : [], rating: Math.min(5, Math.max(0, +s.rating || 0)),
+              moves: s.moves !== undefined ? +s.moves : undefined
+            });
+            have.add(String(s.id)); added++;
+          });
+          saveHistory(hist);
+          renderHistoryPane(); refreshCheckInWeek();
+          showToast(added ? `Imported ${added} session${added > 1 ? 's' : ''}` : 'Nothing new to import');
+        } catch (e) { showToast('That file is not a KettlebellPink history backup'); }
+      };
+      rd.readAsText(f);
     }
 
     // =========================================================================
     // 7. TIMELINE DRAWER, MODALS & INIT
     // =========================================================================
-    const SEGS = ['Warm-Up', 'Round 1', 'Round 2', 'Round 3', 'Cool-Down'];
-    const segOf = s => s.seg !== undefined ? s.seg : s.type === 'warmup' ? 0 : s.type === 'cooldown' ? 4 : s.round;
-
     function renderTimelineDrawer() {
       document.getElementById('timelineList').innerHTML = TIMELINE.map((s, i) => {
         const cur = i === currentIndex, done = completedSteps.has(i);
@@ -2035,7 +2381,7 @@ body::before{display:none}
     }
 
     function openModal(id) {
-      if (id === 'timelineModal') renderTimelineDrawer();
+      if (id === 'timelineModal') { renderTimelineDrawer(); updateFinishEarlyBtn(); }
       const m = document.getElementById(id);
       m.classList.remove('hidden');
       if (id === 'timelineModal') { const c = m.querySelector('.cur'); if (c) c.scrollIntoView({ block: 'center' }); }
@@ -2062,7 +2408,7 @@ body::before{display:none}
     restoreSession();
 
     window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('journey').innerHTML = SEGS.map(s => `<div class="jc">${s}</div>`).join('');
+      syncPlanHeader();
       if (navigator.standalone || matchMedia('(display-mode: standalone)').matches) document.getElementById('installBtn').classList.add('hidden');
 
       // Coach voice picker
