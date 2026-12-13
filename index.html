@@ -218,32 +218,31 @@ body::before{display:none}
 #completeModal .sheet.c{overflow-y:auto}
 .toast{position:fixed;left:50%;bottom:calc(var(--sb) + 112px);transform:translateX(-50%);background:#2A1330;color:#fff;padding:10px 16px;border-radius:14px;font-size:13px;font-weight:700;z-index:80;animation:up .4s cubic-bezier(.32,.72,0,1)}
 
-/* Routine Catalog Modal & Button */
-.cat-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 10px;border-radius:99px;background:#FFF0F7;border:1.5px solid #FBCFE8;color:#BE185D;font-size:11px;font-weight:800;transition:transform .15s}
-.cat-btn:active{transform:scale(.94)}
-.cat-btn svg{width:13px;height:13px}
+.cat-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 12px;border-radius:12px;background:#FFF0F7;border:1.5px solid #FBCFE8;color:#BE185D;font-size:11.5px;font-weight:800;transition:transform .15s}
+.cat-btn:active{transform:scale(.95)}
 .cat-tabs{display:flex;gap:6px;padding:0 16px 8px;overflow-x:auto;scrollbar-width:none}
 .cat-tabs::-webkit-scrollbar{display:none}
-.cat-tab{padding:7px 12px;border-radius:99px;background:#fff;border:1.5px solid #F7DCEA;font-size:11.5px;font-weight:800;color:var(--mute);white-space:nowrap;flex:none}
+.cat-tab{flex:1;padding:8px 6px;border-radius:12px;font-size:11.5px;font-weight:800;background:#fff;color:var(--mute);border:1.5px solid #F7DCEA;white-space:nowrap}
 .cat-tab.on{background:linear-gradient(135deg,#F472B6,#EC4899);color:#fff;border-color:transparent;box-shadow:0 6px 12px -6px #EC4899}
-.cat-list{overflow-y:auto;flex:1;padding:2px 16px 14px;display:flex;flex-direction:column;gap:10px;-webkit-overflow-scrolling:touch;text-align:left}
-.cat-card{background:#fff;border:1.5px solid #F7DCEA;border-radius:20px;padding:13px 14px;transition:border-color .2s}
-.cat-card.cur{border-color:#EC4899;background:#FFF5FA;box-shadow:0 8px 18px -12px #EC4899}
-.cat-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.cat-hd b{font-size:14px;font-weight:800;color:var(--ink);display:block}
-.cat-meta{font-size:11px;font-weight:700;color:#BE185D;margin-top:2px}
-.cat-gear{padding:3px 8px;border-radius:99px;background:#FDE3EF;color:#BE185D;font-size:10px;font-weight:800;white-space:nowrap;flex:none}
-.cat-goal{font-size:12px;font-weight:600;line-height:1.45;color:#4A3050;margin:8px 0 6px}
-.cat-moves{font-size:11.5px;line-height:1.45;color:var(--mute);font-weight:600;background:#FFF9FC;border:1px solid #F7DCEA;border-radius:12px;padding:8px 10px}
+.cat-card{background:#fff;border:1.5px solid #F7DCEA;border-radius:20px;padding:13px;margin-bottom:10px;text-align:left}
+.cat-card.cur{border-color:#EC4899;background:#FFF7FB}
+.cat-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.cat-top b{font-size:14px;font-weight:800;color:var(--ink);display:block}
+.cat-top small{font-size:11px;font-weight:700;color:var(--ac);display:block;margin-top:2px}
+.cat-gear{padding:3px 8px;border-radius:99px;background:#FDE3EF;color:#BE185D;font-size:10px;font-weight:800;white-space:nowrap}
+.cat-goal{font-size:12px;font-weight:600;color:#4A3050;line-height:1.45;margin:8px 0 6px}
+.cat-moves{font-size:11px;font-weight:600;color:var(--mute);line-height:1.45;margin:0 0 10px}
 .cat-moves strong{color:var(--ink);font-weight:800}
-.cat-r3{margin-top:6px;padding-top:6px;border-top:1px dashed #F3D1E2;color:#9D174D}
-.cat-use{width:100%;margin-top:9px;padding:9px;border-radius:12px;background:#FFE4EE;color:#BE185D;font-size:12px;font-weight:800;transition:transform .15s}
-.cat-use.on{background:linear-gradient(135deg,#F472B6,#EC4899);color:#fff}
-.cat-use:active:not(:disabled){transform:scale(.97)}
-.cat-use:disabled{opacity:.45}
-.cat-guide{background:#fff;border:1.5px solid #F7DCEA;border-radius:18px;padding:12px 14px;font-size:11.5px;line-height:1.5;color:#4A3050;font-weight:600}
-.cat-guide b{color:#BE185D;font-weight:800;display:block;margin-bottom:4px;font-size:12px}
-.cat-guide div+div{margin-top:4px}
+.cat-use{width:100%;padding:9px;border-radius:12px;font-size:12px;font-weight:800;background:#FFE4EE;color:#BE185D}
+.cat-card.cur .cat-use{background:linear-gradient(135deg,#F472B6,#EC4899);color:#fff}
+.cat-foot-note{background:#fff;border:1px solid #F7DCEA;border-radius:16px;padding:11px 12px;font-size:11px;font-weight:600;color:#6B5070;line-height:1.5;margin-top:4px}
+.cat-foot-note b{color:var(--ink)}
+
+#catalogModal{align-items:stretch;background:#FFF9FC}
+#catalogModal .sheet.full{height:100dvh;max-height:100dvh;border-radius:0;padding-top:calc(var(--st) + 4px);box-shadow:none}
+#catalogModal .grab{display:none}
+.setup-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:99px;background:#FFF0F7;border:1px solid #FBCFE8;color:#BE185D;font-size:10.5px;font-weight:800;letter-spacing:.01em;transition:transform .15s}
+.setup-pill:active{transform:scale(.95)}
 </style>
 </head>
 <body data-t="warmup">
@@ -293,7 +292,7 @@ body::before{display:none}
 
  <div class="track"><div id="overallProgressBar" style="width:0%"></div></div>
  <div id="journey" class="journey"></div>
- <div class="meta"><span id="phaseBadge">Phase 1 • Dynamic Warm-Up</span><span id="stepCounter">Step 1 of 65</span></div>
+ <div class="meta"><span id="phaseBadge">Phase 1 • Dynamic Warm-Up</span><div style="display:flex;align-items:center;gap:6px;flex:none"><button type="button" class="setup-pill" onclick="openCheckInModal(true)" aria-label="Change routine setup"><span id="activePlanPill">Hard • Extended 35</span> ▾</button><span id="stepCounter">Step 1 of 65</span></div></div>
 
  <main class="card">
   <div class="badges">
@@ -349,7 +348,7 @@ body::before{display:none}
  <div class="sheet"><div class="grab"></div>
   <div class="sh"><div><h3 id="blueprintTitle">35:00 Workout Blueprint</h3><p>Tap any interval to jump to it</p></div><button class="x" onclick="closeModal('timelineModal')">✕</button></div>
   <div id="timelineList"></div>
-  <div class="sf" style="gap:8px"><button class="btn" style="padding:12px 12px" onclick="resetWorkout()">Reset Session</button><button id="finishEarlyBtn" class="btn" style="padding:12px 12px" onclick="finishWorkoutEarly()" disabled>Finish Early</button><button class="btn p" style="padding:12px 12px" onclick="closeModal('timelineModal')">Back to Timer</button></div>
+  <div class="sf" style="gap:6px"><button class="btn" style="padding:11px 10px" onclick="closeModal('timelineModal');openCheckInModal(true)">Setup</button><button class="btn" style="padding:11px 10px" onclick="resetWorkout()">Reset</button><button id="finishEarlyBtn" class="btn" style="padding:11px 10px" onclick="finishWorkoutEarly()" disabled>Finish Early</button><button class="btn p" style="padding:11px 12px" onclick="closeModal('timelineModal')">Timer</button></div>
  </div>
 </div>
 
@@ -384,11 +383,11 @@ body::before{display:none}
 
 <div id="checkInModal" class="modal hidden" onclick="if(event.target===this)closeModal('checkInModal')">
  <div class="sheet"><div class="grab"></div>
-  <div class="sh"><div><h3>Session Check-In</h3><p id="checkInWeekLabel">This Week’s Progress</p></div><button type="button" class="cat-btn" onclick="openCatalogModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Catalog</button><button class="x" onclick="closeModal('checkInModal')">✕</button></div>
+  <div class="sh"><div><h3>Session Check-In</h3><p id="checkInWeekLabel">This Week’s Progress</p></div><div style="display:flex;align-items:center;gap:6px"><button type="button" class="cat-btn" onclick="openCatalogModal()">📖 Catalog</button><button class="x" onclick="closeModal('checkInModal')">✕</button></div></div>
   <div class="tabs"><button id="tabSetup" class="tab on" onclick="switchCheckInTab('setup')">Setup &amp; This Week</button><button id="tabHistory" class="tab" onclick="switchCheckInTab('history')">Progress &amp; History</button></div>
   <div class="sb" id="paneSetup">
    <div id="setupLock" class="lockbar hidden">Session in progress. <button type="button" onclick="resetFromSetup()">Reset it</button> to change Level, Timing or Kettlebells.</div>
-   <div class="grp"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><label style="font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)">Level</label><button type="button" class="cat-btn" style="padding:3px 9px;font-size:10.5px" onclick="openCatalogModal()">Not sure? View Catalog</button></div><div class="seg" id="levelSeg"></div><small id="levelNote"></small></div>
+   <div class="grp"><label>Level</label><div class="seg" id="levelSeg"></div><small id="levelNote"></small></div>
    <div class="grp"><label>Timing</label><div class="seg" id="timingSeg"></div><small id="timingNote"></small></div>
    <div class="grp"><label>Kettlebells (choose 1–3)</label><div class="chips" id="bellChips"></div><small id="bellNote"></small></div>
    <div class="grp"><label>This Week</label>
@@ -415,17 +414,18 @@ body::before{display:none}
  </div>
 </div>
 
-<div id="catalogModal" class="modal hidden" onclick="if(event.target===this)closeModal('catalogModal')">
- <div class="sheet"><div class="grab"></div>
-  <div class="sh"><div><h3>Workout Routine Catalog</h3><p>See what you’re up for before you start</p></div><button class="x" onclick="closeModal('catalogModal')">✕</button></div>
+
+<div id="catalogModal" class="modal hidden" style="z-index:55">
+ <div class="sheet full"><div class="grab"></div>
+  <div class="sh"><div><h3>Routine Catalog</h3><p>See what you’re up for before you start</p></div><button class="x" onclick="closeModal('catalogModal')">✕</button></div>
   <div class="cat-tabs" id="catalogTabs">
-   <button type="button" class="cat-tab on" data-filter="all" onclick="filterCatalog('all')">All (7)</button>
-   <button type="button" class="cat-tab" data-filter="Quick 15" onclick="filterCatalog('Quick 15')">Quick 15</button>
-   <button type="button" class="cat-tab" data-filter="Normal 25" onclick="filterCatalog('Normal 25')">Normal 25</button>
-   <button type="button" class="cat-tab" data-filter="Extended 35" onclick="filterCatalog('Extended 35')">Extended 35</button>
+   <button type="button" class="cat-tab on" data-f="all" onclick="filterCatalog('all')">All (7)</button>
+   <button type="button" class="cat-tab" data-f="Quick 15" onclick="filterCatalog('Quick 15')">Quick 15</button>
+   <button type="button" class="cat-tab" data-f="Normal 25" onclick="filterCatalog('Normal 25')">Normal 25</button>
+   <button type="button" class="cat-tab" data-f="Extended 35" onclick="filterCatalog('Extended 35')">Extended 35</button>
   </div>
-  <div class="cat-list" id="catalogList"></div>
-  <div class="sf"><button class="btn p big" style="margin-top:0;padding:12px" onclick="closeModal('catalogModal')">Back to Setup</button></div>
+  <div class="sb" id="catalogList"></div>
+  <div class="sf"><button class="btn p" style="width:100%" onclick="closeModal('catalogModal')">Back to Setup</button></div>
  </div>
 </div>
 
@@ -2117,123 +2117,6 @@ body::before{display:none}
       if (lbl) lbl.textContent = `${DAYS_FULL[selectedDayIdx]} • ${count} of 7 days logged this week`;
     }
 
-    // ---- Routine Catalog Modal -----------------------------------------------------------------------------
-    const ROUTINE_CATALOG = [
-      {
-        timing: 'Quick 15', level: 'Beginner',
-        meta: '15:00 • 2 rounds • 25s work / 12s rest',
-        gear: 'Chair + Mat',
-        goal: 'Learning the basics, easing back in, or getting blood flowing on a busy day.',
-        moves: 'Two-Hand Kettlebell Deadlift, Goblet Box Squat (chair), Static Split Squat, Two-Hand Bent-Over Row, Two-Hand Horn Press, Glute-Bridge Floor Press, Dead-Stop Hike & Swing, Goblet Side Squat + Overhead Reach, and Suitcase Carry March.'
-      },
-      {
-        timing: 'Quick 15', level: 'Medium',
-        meta: '15:00 • 2 rounds • 25s work / 12s rest',
-        gear: 'Mat only',
-        goal: 'A fast, efficient full-body tune-up when you’re short on time.',
-        moves: 'Goblet Squat, Kickstand Deadlift, Reverse Lunge (Goblet Hold), Supported Single-Arm Row (thigh), Single-Arm Strict Overhead Press, Two-Hand Floor Press, Two-Hand Russian Swing, Lateral Lunge + Rack Clean, and Kettlebell Rack March.'
-      },
-      {
-        timing: 'Quick 15', level: 'Hard',
-        meta: '15:00 • 2 rounds • 25s work / 12s rest',
-        gear: 'Bench/Couch + Mat',
-        goal: 'Maximum intensity in 15 minutes flat with heavy unilateral and bench work.',
-        moves: 'Goblet Squat, Staggered Deadlift, Bulgarian Split Lunge (bench), 3-Point Single-Arm Row (bench), Kettlebell Shoulder Press, Hollow Rock Chest Press, Kettlebell Swing, Lateral Lunge + Clean & Press, and Oblique Side Bend & Knee March.'
-      },
-      {
-        timing: 'Normal 25', level: 'Beginner',
-        meta: '25:00 • 3 rounds • 30s work / 14s rest',
-        gear: 'Chair + Mat',
-        goal: 'Building real stamina and mastering proper form across all 3 rounds.',
-        moves: 'All 9 Beginner moves above.',
-        r3: 'Pause Deadlifts, Chair-Hover Squats, Alternating Split Squats, 2s-Squeeze Rows, Overhead Lockout Presses, Pause Bridge Presses, Faster Dead-Stop Swings, Alternating Side Squats, and Two-Hand Goblet Marches.'
-      },
-      {
-        timing: 'Normal 25', level: 'Medium',
-        meta: '25:00 • 3 rounds • 30s work / 14s rest',
-        gear: 'Mat only',
-        goal: 'Your go-to everyday strength and cardio workout with heavier Round 3 presses.',
-        moves: 'All 9 Medium moves above.',
-        r3: 'Slow-Pause Goblet Squats, Bilateral Deadlifts, Alternating Reverse Lunges, Freestanding Alternating Rows, Two-Hand Horn Presses (mid bell), Pause Floor Presses, Final Power Swings, Alternating Lateral Lunge + Cleans (mid bell), and Goblet Marches.'
-      },
-      {
-        timing: 'Normal 25', level: 'Hard',
-        meta: '25:00 • 3 rounds • 30s work / 14s rest',
-        gear: 'Bench/Couch + Mat',
-        goal: 'A serious strength challenge without needing a full half-hour+.',
-        moves: 'All 9 Hard moves above.',
-        r3: '1.5-Pulse Goblet Squats, Bilateral Deadlift + Cleans, Alternating Step-Back Lunge Pass-Arounds, Freestanding Alternating Rows, Two-Hand Horn Presses (mid bell), Hollow Horn / Single-Arm Floor Presses, Final Explosive Swings, Alternating Lateral Lunge + Cleans (mid bell), and Goblet High-Knee Marches.'
-      },
-      {
-        timing: 'Extended 35', level: 'Hard',
-        meta: '35:00 • 3 rounds • 45s work / 18s rest',
-        gear: 'Bench/Couch + Mat',
-        goal: 'Going all-in for peak strength, endurance, longer water breaks, and full cool-down.',
-        moves: 'All 9 Hard moves + Round 3 finishers stretched to 45s sets with 41s water breaks, a 3:00 warm-up, and a 2:30 spinal decompression cool-down. (Locks Level to Hard.)'
-      }
-    ];
-    let catalogFilter = 'all';
-
-    function renderCatalogList() {
-      const list = document.getElementById('catalogList');
-      if (!list) return;
-      const locked = sessionInProgress();
-      const eff = effectiveLevel(workoutPrefs);
-      const items = catalogFilter === 'all' ? ROUTINE_CATALOG : ROUTINE_CATALOG.filter(x => x.timing === catalogFilter);
-      const cards = items.map(item => {
-        const isCurrent = workoutPrefs.timing === item.timing && eff === item.level;
-        const r3Html = item.r3 ? `<div class="cat-r3"><strong>Round 3 Upgrades:</strong> ${item.r3}</div>` : '';
-        const btnLabel = isCurrent ? 'Selected Routine ✓' : (locked ? 'Reset Session to Switch' : `Choose ${item.timing} • ${item.level}`);
-        return `<div class="cat-card ${isCurrent ? 'cur' : ''}">
-          <div class="cat-hd">
-            <div><b>${item.timing} • ${item.level}</b><div class="cat-meta">${item.meta}</div></div>
-            <span class="cat-gear">${item.gear}</span>
-          </div>
-          <div class="cat-goal"><strong>You’re up for:</strong> ${item.goal}</div>
-          <div class="cat-moves"><strong>Your 9 Moves:</strong> ${item.moves}${r3Html}</div>
-          <button type="button" class="cat-use ${isCurrent ? 'on' : ''}" ${locked && !isCurrent ? 'disabled' : ''} onclick="selectCatalogRoutine('${item.timing}','${item.level}')">${btnLabel}</button>
-        </div>`;
-      }).join('');
-      const guide = `<div class="cat-guide">
-        <b>Kettlebell Selection Guide (1–3 Weights)</b>
-        <div>• <strong>1 Weight:</strong> Zero bell swaps—same bell from start to finish.</div>
-        <div>• <strong>2 Weights:</strong> Lighter bell for overhead presses &amp; lateral lunges; heavier bell for squats, deadlifts, rows, floor presses, swings &amp; marches.</div>
-        <div>• <strong>3 Weights:</strong> Light for overhead moves, mid for hinges/rows/floor presses, heavy for squats, lunges &amp; swings.</div>
-      </div>`;
-      list.innerHTML = cards + guide;
-    }
-
-    function filterCatalog(f) {
-      triggerHaptic(10);
-      catalogFilter = f;
-      document.querySelectorAll('#catalogTabs .cat-tab').forEach(b => b.classList.toggle('on', b.dataset.filter === f));
-      renderCatalogList();
-    }
-
-    function openCatalogModal() {
-      triggerHaptic(12);
-      catalogFilter = 'all';
-      document.querySelectorAll('#catalogTabs .cat-tab').forEach(b => b.classList.toggle('on', b.dataset.filter === 'all'));
-      renderCatalogList();
-      openModal('catalogModal');
-    }
-
-    function selectCatalogRoutine(timing, level) {
-      if (sessionInProgress()) {
-        if (workoutPrefs.timing === timing && effectiveLevel(workoutPrefs) === level) { closeModal('catalogModal'); return; }
-        showToast('Reset current session first to switch routine');
-        return;
-      }
-      triggerHaptic(14);
-      workoutPrefs.timing = timing;
-      workoutPrefs.level = level;
-      saveWorkoutPrefs();
-      applyPlan();
-      renderSetupControls();
-      closeModal('catalogModal');
-      showToast(`Selected ${timing} • ${effectiveLevel(workoutPrefs)}`);
-    }
-
     // ---- setup controls: Level x Timing x Kettlebells -----------------------------------------------------
     const sessionInProgress = () => isRunning || !!leadTimer || getElapsedSessionSeconds() > 0;
 
@@ -2250,6 +2133,7 @@ body::before{display:none}
       set('totalClock', formatTime(TOTAL_SESSION_SECONDS));
       set('blueprintTitle', `${formatTime(TOTAL_SESSION_SECONDS)} Workout Blueprint`);
       set('planTag', `${PLAN.level} • ${PLAN.timing}`);
+      set('activePlanPill', `${PLAN.level} • ${PLAN.timing}`);
       const j = document.getElementById('journey');
       if (j) j.innerHTML = SEGS.map(s => `<div class="jc">${s}</div>`).join('');
     }
@@ -2561,6 +2445,114 @@ body::before{display:none}
       if (!m || m.classList.contains('hidden')) return;
       m.classList.add('closing');
       setTimeout(() => { m.classList.add('hidden'); m.classList.remove('closing'); }, 230);
+    }
+
+
+    // =========================================================================
+    // 7B. ROUTINE CATALOG MODAL (READ-ONLY GUIDE + ONE-TAP PRESET SELECTION)
+    // =========================================================================
+    const ROUTINE_CATALOG = [
+      {
+        timing: 'Quick 15', level: 'Beginner',
+        meta: '15:00 • 2 rounds • 25s work / 12s rest',
+        gear: 'Chair + Mat',
+        goal: 'Learning the basics, easing back in, or getting blood flowing on a busy day.',
+        moves: 'Two-Hand Deadlift, Goblet Box Squat (chair), Static Split Squat, Two-Hand Bent-Over Row, Two-Hand Horn Press, Glute-Bridge Floor Press, Dead-Stop Hike & Swing, Goblet Side Squat + Reach, Suitcase Carry March.'
+      },
+      {
+        timing: 'Quick 15', level: 'Medium',
+        meta: '15:00 • 2 rounds • 25s work / 12s rest',
+        gear: 'Mat only',
+        goal: 'A fast, efficient full-body tune-up when you’re short on time.',
+        moves: 'Goblet Squat, Kickstand Deadlift, Reverse Lunge (Goblet Hold), Supported Single-Arm Row, Single-Arm Strict Overhead Press, Two-Hand Floor Press, Two-Hand Russian Swing, Lateral Lunge + Rack Clean, Kettlebell Rack March.'
+      },
+      {
+        timing: 'Quick 15', level: 'Hard',
+        meta: '15:00 • 2 rounds • 25s work / 12s rest',
+        gear: 'Bench/Couch + Mat',
+        goal: 'Maximum intensity in 15 minutes flat with heavy unilateral and bench work.',
+        moves: 'Goblet Squat, Staggered Deadlift, Bulgarian Split Lunge (bench), 3-Point Single-Arm Row (bench), Kettlebell Shoulder Press, Hollow Rock Chest Press, Kettlebell Swing, Lateral Lunge + Clean & Press, Oblique Side Bend & Knee March.'
+      },
+      {
+        timing: 'Normal 25', level: 'Beginner',
+        meta: '25:00 • 3 rounds • 30s work / 14s rest',
+        gear: 'Chair + Mat',
+        goal: 'Building real stamina and mastering form with Round 3 technique upgrades.',
+        moves: 'All 9 Beginner moves + Round 3 upgrades: Pause Deadlifts, Chair-Hover Squats, Alternating Split Squats, 2s-Squeeze Rows, Lockout Presses, Pause Bridge Presses, Faster Swings, Alternating Side Squats, Two-Hand Goblet Marches.'
+      },
+      {
+        timing: 'Normal 25', level: 'Medium',
+        meta: '25:00 • 3 rounds • 30s work / 14s rest',
+        gear: 'Mat only',
+        goal: 'Your go-to everyday strength and cardio workout with heavier Round 3 presses.',
+        moves: 'All 9 Medium moves + Round 3 upgrades: Slow-Pause Goblet Squats, Bilateral Deadlifts, Alternating Reverse Lunges, Freestanding Alternating Rows, Two-Hand Horn Press (mid bell), Pause Floor Presses, Power Swings, Alternating Lunge + Cleans (mid bell), Goblet Marches.'
+      },
+      {
+        timing: 'Normal 25', level: 'Hard',
+        meta: '25:00 • 3 rounds • 30s work / 14s rest',
+        gear: 'Bench/Couch + Mat',
+        goal: 'A serious strength challenge with 3rd-round pulse squats and lunge pass-arounds.',
+        moves: 'All 9 Hard moves + Round 3 finishers: 1.5-Pulse Goblet Squats, Bilateral Deadlift + Clean, Alternating Step-Back Lunge Pass-Arounds, Freestanding Alternating Rows, Two-Hand Horn Press (mid bell), Hollow Horn / Alternating Floor Press, Explosive Swings, Alternating Lunge + Cleans (mid bell), Goblet High-Knee Marches.'
+      },
+      {
+        timing: 'Extended 35', level: 'Hard',
+        meta: '35:00 • 3 rounds • 45s work / 18s rest',
+        gear: 'Bench/Couch + Mat',
+        goal: 'Going all-in for peak strength, endurance, longer water breaks, and full cool-down. (Automatically locks Level to Hard.)',
+        moves: 'Full Hard routine + Round 3 finishers stretched to 45s sets with 41s water breaks, a 3:00 warm-up, and a 2:30 spinal decompression stretch.'
+      }
+    ];
+
+    let activeCatalogFilter = 'all';
+
+    function renderCatalogList() {
+      const list = document.getElementById('catalogList');
+      if (!list) return;
+      const locked = sessionInProgress();
+      const curTiming = workoutPrefs.timing, curLevel = effectiveLevel(workoutPrefs);
+      const items = activeCatalogFilter === 'all' ? ROUTINE_CATALOG : ROUTINE_CATALOG.filter(x => x.timing === activeCatalogFilter);
+      const cards = items.map(item => {
+        const isCur = item.timing === curTiming && item.level === curLevel;
+        const btnLabel = locked ? 'Session In Progress' : (isCur ? '✓ Selected Routine' : `Use ${item.timing} • ${item.level}`);
+        return `<div class="cat-card ${isCur ? 'cur' : ''}">
+          <div class="cat-top">
+            <div><b>${item.timing} • ${item.level}</b><small>${item.meta}</small></div>
+            <span class="cat-gear">${item.gear}</span>
+          </div>
+          <p class="cat-goal"><strong>You’re up for:</strong> ${item.goal}</p>
+          <p class="cat-moves"><strong>Moves:</strong> ${item.moves}</p>
+          <button type="button" class="cat-use" ${locked ? 'disabled' : ''} onclick="applyCatalogChoice('${item.timing}','${item.level}')">${btnLabel}</button>
+        </div>`;
+      }).join('');
+      const foot = `<div class="cat-foot-note"><b>Kettlebell Selection:</b> 1 weight = zero bell swaps · 2 weights = light bell for overhead presses/cleans, heavy bell for legs, rows &amp; swings · 3 weights = separate light, mid &amp; heavy tiers.</div>`;
+      list.innerHTML = cards + foot;
+    }
+
+    function filterCatalog(f) {
+      triggerHaptic(10);
+      activeCatalogFilter = f;
+      document.querySelectorAll('#catalogTabs .cat-tab').forEach(b => b.classList.toggle('on', b.dataset.f === f));
+      renderCatalogList();
+    }
+
+    function openCatalogModal() {
+      triggerHaptic(12);
+      activeCatalogFilter = 'all';
+      document.querySelectorAll('#catalogTabs .cat-tab').forEach(b => b.classList.toggle('on', b.dataset.f === 'all'));
+      renderCatalogList();
+      openModal('catalogModal');
+    }
+
+    function applyCatalogChoice(timing, level) {
+      if (sessionInProgress()) return;
+      triggerHaptic(14);
+      workoutPrefs.timing = timing;
+      workoutPrefs.level = level;
+      saveWorkoutPrefs();
+      applyPlan();
+      renderSetupControls();
+      closeModal('catalogModal');
+      showToast(`Selected ${timing} • ${effectiveLevel(workoutPrefs)}`);
     }
 
     restoreSession();
